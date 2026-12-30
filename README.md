@@ -110,7 +110,6 @@ Tests that need the lab computer or the private recordings are skipped with a re
 
 Ubuntu machines, a Wazuh server and an endpoint, and a small Windows domain are built by script in VirtualBox on one laptop, with no route to the internet while tests run. See the [architecture](docs/architecture.md), the [threat model](docs/threat-model.md), the [requirements and their state](docs/traceability.md), the [decisions](docs/decisions/README.md) and the [lessons learned](docs/LESSONS.md). The builds are scripted but not identical each time, because they install current Ubuntu updates.
 
-This project was built with an AI assistant, Claude Code. The owner set the goals and limits and approved each gate.
 
 ## About this copy
 
