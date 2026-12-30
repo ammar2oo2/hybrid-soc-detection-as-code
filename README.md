@@ -1,6 +1,6 @@
 # Hybrid SOC with detection as code
 
-A  security operations lab in which every detection rule is version-controlled, tested against harmless look-alikes, and judged by [Wazuh](https://wazuh.com/)'s real engine before it counts.
+A security operations lab in which every detection rule is version-controlled, tested against harmless look-alikes, and judged by [Wazuh](https://wazuh.com/)'s real engine before it counts.
 
 All 10 planned detections are written and tested: eight in the real Wazuh, two cloud queries in a local KQL engine. This is a portfolio lab, not a production system. **Planned but not done:** no connected attack chain was simulated, and that requirement was taken out of scope. See [status and limitations](docs/STATUS.md), or the [five-minute demo](docs/demo.md).
 
@@ -51,7 +51,7 @@ Prefer to read? Open [docs/explainer.html](docs/explainer.html) in a browser. It
 | --- | --- | --- |
 | Every rule gives the right answer for 64 handwritten events | `demo.py` and `tests/test_offline.py` | Yes, offline. It uses this project's own small copy of Wazuh's matching, not Wazuh |
 | Wazuh 5.0.0 gives the same answers, and a broken rule is caught | [Recorded run](docs/evidence/domain-server.json): 64 of 64 | Only with the lab |
-| Two cloud queries give the right answer in 25 invented cases | `tools/kql.py`, [recorded run](docs/evidence/cloud-kql.json) | Yes, after a 9 MB download. A local KQL engine, not Microsoft Sentinel |
+| Two cloud queries give the right answer in 34 invented cases | `tools/kql.py`, [recorded run](docs/evidence/cloud-kql.json) | Yes, after a 9 MB download. A local KQL engine, not Microsoft Sentinel |
 | Four Windows rules also fit genuine Windows Server 2025 events | [Recorded run](docs/evidence/windows-replay.json): 198 of 198 in the real engine, 12 of them intended alerts | No. The recordings are private, so this is a claim with a summary, not something you can check |
 | Events arrive through a real agent, none lost or doubled | [Recorded run](docs/evidence/milestone-2.json): 500 of 500 from an Ubuntu endpoint | Only with the lab |
 | Real Windows machines send their own events through Wazuh's agent | [Recorded run](docs/evidence/windows-events.json): 140 of 140 from a domain controller and a member server, and exactly the 15 intended alerts | Only with the lab |
@@ -93,7 +93,7 @@ uv run --frozen python tools/kql.py fetch
 uv run --frozen python tools/kql.py
 ```
 
-It judges 25 cases with 186 events. No cloud account is needed. The queries have never run in Microsoft Sentinel.
+It judges 34 cases with 199 events. No cloud account is needed. The queries have never run in Microsoft Sentinel.
 
 ## Run all tests
 
@@ -109,7 +109,6 @@ Tests that need the lab computer or the private recordings are skipped with a re
 ## The lab behind it
 
 Ubuntu machines, a Wazuh server and an endpoint, and a small Windows domain are built by script in VirtualBox on one laptop, with no route to the internet while tests run. See the [architecture](docs/architecture.md), the [threat model](docs/threat-model.md), the [requirements and their state](docs/traceability.md), the [decisions](docs/decisions/README.md) and the [lessons learned](docs/LESSONS.md). The builds are scripted but not identical each time, because they install current Ubuntu updates.
-
 
 ## About this copy
 

@@ -29,6 +29,9 @@ TABLES = {
     "SigninLogs": {"TimeGenerated": "datetime", "UserPrincipalName": "string", "IPAddress": "string", "ResultType": "string"},
     "AuditLogs": {"TimeGenerated": "datetime", "Category": "string", "Result": "string", "AADOperationType": "string", "ActivityDisplayName": "string",
                   "InitiatedBy": "dynamic", "TargetResources": "dynamic"},
+    # Not a log: the list of agreed changes, kept by the people who run the directory.
+    "ApprovedRoleChanges": {"ValidFrom": "datetime", "ValidUntil": "datetime", "Actor": "string", "Account": "string", "Role": "string",
+                            "AssignmentType": "string"},
 }
 
 
@@ -116,6 +119,8 @@ def engine():  # noqa: ANN201 - a .NET type
 
 
 def literal(kind: str, value: object) -> str:
+    if kind == "datetime" and value is None:
+        return "datetime(null)"
     if kind == "datetime":
         # Without a zone. KQL reads that as UTC, while this engine would shift a time that ends in Z.
         return f"datetime({datetime.fromisoformat(str(value)).replace(tzinfo=None).isoformat()})"
@@ -180,17 +185,18 @@ def problems(rules: list[dict]) -> list[str]:
     return out
 
 
-def answer(rule: dict, rows: list[dict], variant: str = "query") -> list[list]:
-    return sorted(([r[c] for c in rule["result"]] for r in ask(rule[variant], {rule["table"]: rows})), key=str)
+def answer(rule: dict, cases: list[dict], variant: str = "query") -> list[list]:
+    rows = {rule["table"]: [r for c in cases for r in c["rows"]], "ApprovedRoleChanges": [a for c in cases for a in c.get("approved", [])]}
+    return sorted(([r[c] for c in rule["result"]] for r in ask(rule[variant], rows)), key=str)
 
 
 def judge(rule: dict, variant: str = "query") -> list[dict]:
     """Each case alone, then all cases of the rule in one table: they must not influence each other."""
     out, cases = [], [(k, c) for k in ("suspicious", "benign") for c in rule["cases"][k]]
     for kind, c in cases:
-        out.append({"case": c["name"], "kind": kind, "expected": sorted(c["expected"], key=str), "got": answer(rule, c["rows"], variant)})
+        out.append({"case": c["name"], "kind": kind, "expected": sorted(c["expected"], key=str), "got": answer(rule, [c], variant)})
     out.append({"case": "all cases together", "kind": "suspicious", "expected": sorted((e for _, c in cases for e in c["expected"]), key=str),
-                "got": answer(rule, [r for _, c in cases for r in c["rows"]], variant)})
+                "got": answer(rule, [c for _, c in cases], variant)})
     return out
 
 

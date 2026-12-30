@@ -185,7 +185,7 @@ def cpu_safeguard() -> Result:
         bad.append("prove no longer checks the safeguards")
     if not {"firewall_problems", "forwarding_problems", "address_problems"} <= set(p.get("isolation_problems", [])):
         bad.append("the isolation check has lost a part")
-    for name in ("build", "snapshot_existing"):
+    for name in ("build", "snapshot_existing", "update_existing"):
         used = p.get(name, [])
         # The proof must come after the long wait and right before the snapshot, not only at the start.
         before = used[:used.index("vbox:take")] if "vbox:take" in used else []

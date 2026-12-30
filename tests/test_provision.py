@@ -154,7 +154,7 @@ def test_host_access_is_switched_off_before_every_start(monkeypatch):
 
 
 @pytest.mark.parametrize("name", ["OtherMachine", "someone-elses.machine-1", "x hybrid-soc-y", "hybrid-soc-", "hybrid-soc-a;b"])
-@pytest.mark.parametrize("extra", [[], ["--snapshot-existing", "x"]])
+@pytest.mark.parametrize("extra", [[], ["--snapshot-existing", "x"], ["--update"]])
 def test_other_machines_are_never_touched(monkeypatch, name, extra):
     calls = []
     monkeypatch.setattr(provision, "vbox", lambda *a, **k: calls.append(a) or "")
@@ -249,7 +249,96 @@ def test_a_machine_with_an_old_kernel_or_waiting_updates_is_refused(running, pac
     assert (provision.update_problems(running, packages, waiting) == []) is good
 
 
-@pytest.mark.parametrize("script", ["guest_install.sh", "endpoint_install.sh"])
+@pytest.mark.parametrize("script", ["guest_install.sh", "endpoint_install.sh", "guest_update.sh"])
 def test_the_builder_installs_new_kernels(script):
     line = next(x for x in (provision.LAB / script).read_text(encoding="utf-8").splitlines() if " upgrade " in x and "apt-get" in x)
     assert "--with-new-pkgs" in line
+    assert "APT::Update::Error-Mode=any" in next(x for x in (provision.LAB / script).read_text(encoding="utf-8").splitlines() if x.endswith("-qq update"))
+
+
+def updated(monkeypatch, tmp_path, snapshots="clean", waiting="", running="", broken="", fails=()):
+    """Run --update against an invented VirtualBox. Returns the exit code and every step in order."""
+    steps = []
+
+    def vbox(*a, **k):
+        steps.append(a)
+        if fails and a[2:2 + len(fails)] == fails:
+            raise provision.Failed("broken on purpose")
+        if a == ("list", "runningvms"):
+            return running
+        if a[0] == "snapshot" and a[2] == "list":
+            return "".join(f'SnapshotName{"-1" * i}="{s}"\r\n' for i, s in enumerate(snapshots.split()))
+        return 'cpus=4\nVMState="poweroff"\ncableconnected1="off"\n' if a[0] == "showvminfo" else ""
+
+    def ssh(self, command, timeout=60, check=True):
+        steps.append(("ssh", command))
+        if broken and broken in command:
+            raise provision.Failed("broken on purpose")
+        return "6.8.0-163-generic" if command == "uname -r" else KERNELS if command == provision.PACKAGES else waiting if command.startswith("apt-get -s") else ""
+
+    monkeypatch.setattr(provision, "vbox", vbox)
+    monkeypatch.setattr(provision.Machine, "ssh", ssh)
+    monkeypatch.setattr(provision.Machine, "put", lambda *a: None)
+    monkeypatch.setattr(provision.Machine, "boot", lambda self, tries: steps.append(("boot",)))
+    monkeypatch.setattr(provision.Machine, "off", lambda self: steps.append(("off",)))
+    monkeypatch.setattr(provision, "prove", lambda m: steps.append(("prove",)))
+    monkeypatch.setattr(provision, "settle", lambda: 0.1)
+    monkeypatch.setattr(provision, "ROOT", tmp_path)
+    monkeypatch.setattr(provision.time, "sleep", lambda _: None)
+    monkeypatch.setattr(sys, "argv", ["provision.py", "hybrid-soc-x", "--update"])
+    return provision.main(), steps
+
+
+def names_after(steps):
+    """The snapshot names that a machine has after these steps."""
+    names = ["clean"]
+    for s in steps:
+        if s[2:3] == ("take",):
+            names.append(s[3])
+        elif s[2:3] == ("edit",):
+            names[names.index(s[3])] = s[5]
+    return names
+
+
+def test_an_update_ends_offline_and_proven_before_the_new_snapshot(monkeypatch, tmp_path):
+    code, steps = updated(monkeypatch, tmp_path)
+    new = next(i for i, s in enumerate(steps) if s[2:3] == ("take",) and s[3].startswith("clean-from-"))
+    unplugged = steps.index(("modifyvm", "hybrid-soc-x", "--cable-connected1", "off"))
+    closed = steps.index(("ssh", "sudo ufw default deny outgoing && sudo ufw reload"))
+    assert code == 0 and closed < unplugged < new and ("prove",) in steps[unplugged:new]
+    saved = next(i for i, s in enumerate(steps) if s[2:3] == ("take",))
+    assert steps[saved][3].startswith("before-update-") and saved < steps.index(("snapshot", "hybrid-soc-x", "restore", "clean"))
+    old, _, now = names_after(steps)
+    assert old.startswith("clean-until-") and now == "clean" and len(list((tmp_path / "logs/surface").glob("*-server-packages.txt"))) == 1
+
+
+@pytest.mark.parametrize("case", [{"waiting": "Inst curl (1 Ubuntu)"}, {"broken": "guest_update.sh"}, {"broken": "deny outgoing"}, {"fails": ("take", "clean-from-")}, {"fails": ("edit", "clean-from-")}])
+def test_a_failed_update_keeps_the_old_clean_snapshot(monkeypatch, tmp_path, case):
+    if "fails" in case:
+        case = {"fails": (case["fails"][0], f"{case['fails'][1]}{provision.datetime.now(provision.UTC):%Y-%m-%d}")}
+    code, steps = updated(monkeypatch, tmp_path, **case)
+    done = [s for s in steps if not case.get("fails") or s[2:4] != case["fails"]]
+    assert code == 1 and names_after(done)[0] == "clean" and names_after(done).count("clean") == 1
+    assert ("modifyvm", "hybrid-soc-x", "--cable-connected1", "off") in steps[-3:]
+
+
+@pytest.mark.parametrize("stuck", ["poweroff", "setlinkstate1", "modifyvm", "still running", "still connected"])
+def test_the_program_never_claims_a_safe_end_that_it_can_not_prove(monkeypatch, capsys, stuck):
+    calls = []
+
+    def vbox(*a, **k):
+        calls.append(a)
+        if stuck in a:
+            raise provision.Failed("exceeded 120 s")
+        return f'VMState="{"running" if stuck == "still running" else "poweroff"}"\ncableconnected1="{"on" if stuck == "still connected" else "off"}"\n'
+
+    monkeypatch.setattr(provision, "vbox", vbox)
+    monkeypatch.setattr(provision.time, "sleep", lambda _: None)
+    assert provision.make_safe("hybrid-soc-x") is (not stuck.startswith("still"))
+    assert {"setlinkstate1", "poweroff", "--cable-connected1"} <= {x for c in calls for x in c}
+
+
+@pytest.mark.parametrize("case", [{"snapshots": ""}, {"snapshots": "settled"}, {"snapshots": "clean clean"}, {"running": '"hybrid-soc-x" {1}'}])
+def test_an_update_without_a_safe_start_changes_nothing(monkeypatch, tmp_path, case):
+    code, steps = updated(monkeypatch, tmp_path, **case)
+    assert code == 1 and all(s[0] == "list" or s[2:3] == ("list",) for s in steps)

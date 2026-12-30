@@ -1,5 +1,6 @@
 // DET-010: a powerful Entra ID role is given to an account.
-AuditLogs
+// ApprovedRoleChanges: the agreed changes. In Sentinel a watchlist saved under this name as a function. An empty list approves nothing.
+let Changes = AuditLogs
 | where Category =~ "RoleManagement" and Result =~ "success"
 | where AADOperationType in~ ("Assign", "AssignEligibleRole")
 | where ActivityDisplayName has_any ("Add member to role", "Add eligible member to role")
@@ -12,4 +13,15 @@ AuditLogs
 | extend Actor = coalesce(tostring(InitiatedBy.user.userPrincipalName), tostring(InitiatedBy.app.displayName))
 | extend Account = coalesce(tostring(Target.userPrincipalName), tostring(Target.displayName))
 | extend ThroughPim = Actor in~ ("MS-PIM", "MS-PIM-Fairfax")     // also written when someone switches on a role they already had
+// Only a person can be approved, by sign-in name. Anyone can give an application the name of an approved person.
+| extend ActorKey = tolower(tostring(InitiatedBy.user.userPrincipalName)), AccountKey = tolower(tostring(Target.userPrincipalName)), RoleKey = tolower(Role),
+    TypeKey = iff(AADOperationType =~ "Assign", "permanent", "eligible");
+let Approved = Changes
+| where isnotempty(ActorKey) and isnotempty(AccountKey)
+| join kind=inner (ApprovedRoleChanges | project ActorKey = tolower(Actor), AccountKey = tolower(Account), RoleKey = tolower(Role), TypeKey = tolower(AssignmentType), ValidFrom, ValidUntil)
+    on ActorKey, AccountKey, RoleKey, TypeKey
+| where TimeGenerated >= ValidFrom and TimeGenerated <= ValidUntil
+| distinct TimeGenerated, ActorKey, AccountKey, RoleKey, TypeKey;
+Changes
+| join kind=leftanti Approved on TimeGenerated, ActorKey, AccountKey, RoleKey, TypeKey
 | project TimeGenerated, Actor, Account, Role, ThroughPim, ActivityDisplayName

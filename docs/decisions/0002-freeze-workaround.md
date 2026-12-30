@@ -8,6 +8,8 @@
 
 **Consequences:** each VM loses one CPU. Provisioning sets this automatically and verification fails without it. By 2026-12-24 two Windows guests were reported frozen by the same bug.
 
+**Seen on 2026-12-29: a Linux machine can still freeze in the first second.** The Ubuntu endpoint stopped once while its kernel was starting the second processor, which is before `isolcpus` takes effect. The same snapshot had started normally before, and did so on the next try. So the workaround protects a running machine, not that moment. The programs notice it after 100 seconds, switch the machine off and report a failure.
+
 **Windows guests, 2026-12-25:** install with 1 CPU, because Setup stalled once with 2. Run with 2: 20 starts, 8 load runs and 2 idle hours passed. So did 1 CPU, and 2 CPUs with Windows using only 1, which is the fallback after any freeze. This shows no freeze in one series on one machine, not that the bug is gone. The results and limits are in milestone-3.md (not in this copy).
 
 **Changed on 2026-12-26: Windows leaves its last CPU free too.** The domain controller froze about half a minute after a start, beside the running server, with both CPUs in use. VirtualBox's log shows its last CPU stuck for about 13 minutes. So the good series above was not enough. Both domain machines now keep 2 CPUs and use 1 (`numproc 1`), `lab/windows_domain.py` refuses to work with any other setup, and 8 seconds of silence stop a run. Afterwards each machine passed 20 of 20 starts beside the server ([evidence](../evidence/windows-events.json)). The freeze is rare, so this does not prove that it is gone.

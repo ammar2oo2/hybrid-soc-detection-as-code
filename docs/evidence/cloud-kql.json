@@ -1,5 +1,5 @@
 {
- "recorded": "2026-12-25",
+ "recorded": "2026-12-30",
  "engine": "KustoLoco 1.5.2 with Microsoft's KQL parser 12.4.1, on this computer",
  "packages": {
   "kustoloco.core.1.5.2": "df182cd26e2486e4",
@@ -17,7 +17,7 @@
   "system.numerics.vectors.4.6.0": "7ca4b7b964361e64",
   "system.runtime.compilerservices.unsafe.6.1.0": "372aaaa51707ba6c"
  },
- "tested content": "3970696e690d4e128f388e58af66b6bf51b88fdb439c0a14185c06bd8873efa1",
+ "tested content": "a787a3d103f8ac0f5417ccdc99ca4f97fe85171abe59700a7e8469825af808d0",
  "passed": true,
  "detections": [
   {
@@ -31,8 +31,8 @@
   {
    "id": "DET-010",
    "title": "Powerful cloud role given to an account",
-   "cases": 12,
-   "events": 13,
+   "cases": 21,
+   "events": 26,
    "wrong": [],
    "broken copy is caught": true
   }

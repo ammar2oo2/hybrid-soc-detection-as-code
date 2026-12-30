@@ -39,7 +39,7 @@ def test_the_demo_needs_nothing_but_python(alone):
     out = run(alone)
     assert out.returncode == 0 and "64 of 64 handwritten events judged correctly, each against all 8 rules." in out.stdout and out.stdout.isascii()
     assert "does not show: Wazuh itself" in out.stdout and "handwritten" in out.stdout and "Exactly these rules and handwritten events were judged by the real Wazuh" in out.stdout
-    assert "25 of 25 cases were right" in out.stdout and "Never run in Microsoft Sentinel" in out.stdout
+    assert "34 of 34 cases were right" in out.stdout and "Never run in Microsoft Sentinel" in out.stdout
 
 
 @pytest.mark.parametrize("change", ["rule", "broken copy", "event"])
@@ -89,7 +89,7 @@ def test_the_demo_never_borrows_a_cloud_result_for_a_changed_query(alone):
     f = next((alone / "cloud").glob("DET-009-*")) / "query.kql"
     f.write_text(f.read_text(encoding="utf-8").replace("min_accounts = 10", "min_accounts = 3"), encoding="utf-8")
     out = run(alone)
-    assert out.returncode == 0 and "no recorded test covers exactly these queries" in out.stdout and "25 of 25" not in out.stdout
+    assert out.returncode == 0 and "no recorded test covers exactly these queries" in out.stdout and "34 of 34" not in out.stdout
 
 
 def test_an_unknown_detection_is_an_error(capsys):

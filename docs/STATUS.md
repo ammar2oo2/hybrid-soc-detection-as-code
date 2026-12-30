@@ -1,11 +1,11 @@
 # Status and limitations
 
-State of 2026-12-28. The lab, the detections and the offline demo are done. **One planned requirement was taken out of scope without being done,** and the limits below apply. Every requirement and its state is in [traceability](traceability.md).
+State of 2026-12-30. The lab, the detections and the offline demo are done. **One planned requirement was taken out of scope without being done,** and the limits below apply. Every requirement and its state is in [traceability](traceability.md).
 
 ## Now
 
 - All 10 planned detections: three for Linux, five for Windows, two for the cloud. The real Wazuh 5.0.0 judges all 64 handwritten Linux and Windows events correctly.
-- The two cloud queries are right in 25 invented cases, judged by a local KQL engine. Each condition was changed once and each listed code and role was tried on its own, and the tests noticed.
+- The two cloud queries are right in 34 invented cases, judged by a local KQL engine. Each condition was changed once and each listed code and role was tried on its own, and the tests noticed.
 - An Ubuntu endpoint delivered 500 of 500 events once, and 95% of findings appeared within two minutes.
 - Rules are deployed and restored by one command each, and a broken set is refused.
 - The Linux lab noticed and recovered from all eight planned failures, such as a killed service, a full disk and a broken update ([report](evidence/failures.json)). The first complete run failed 4 of 9 tests. The causes are in [lessons](LESSONS.md).
@@ -46,8 +46,8 @@ The rule allowed no steady rise of any size. **After these runs it was revised:*
 - The genuine recordings are private, so the claim about them rests on a summary.
 - Rules judge one event at a time. "Ten failures in five minutes" needs a scheduled query, which was only tried in a dry run. [COR-001](../correlation/COR-001-several-rules-on-one-machine/README.md) joins alerts of several rules on one machine, and worked once in the real Wazuh ([report](evidence/correlation.json)). It is not deployed permanently, and nobody is notified.
 - Wazuh 5.0.0 can report a deployment that never loaded ([decision 0001](decisions/0001-wazuh-5.md)). The project checks for it. During a rule change there is no detector for 34 to 139 seconds.
-- The workflow in `.github/` had never run when this copy was made.
-- **The cloud queries have never seen a real cloud.** They use the field names of Microsoft's documentation and published rules, with invented events. The local engine is not Microsoft's.
+- The workflow in `.github/` runs the offline checks only. GitHub has no lab, so Wazuh is not tested there.
+- **The cloud queries have never seen a real cloud.** They use the field names of Microsoft's documentation and published rules, with invented events. The local engine is not Microsoft's. DET-010 compares with a list of approved changes, and that list is invented too.
 - Problems in the lab are only written to the server's own log. Nobody is called.
 - The lab was built and tested on one laptop only.
 

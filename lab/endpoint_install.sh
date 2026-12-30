@@ -5,7 +5,8 @@ export DEBIAN_FRONTEND=noninteractive
 S=/home/lab/wazuh-install-5.0.0.sh
 echo "9f65bb1e62df533bfcefae31de4208a1457b2e8cd095822b13c4fcbfc0a91073  $S" | sha256sum -c --quiet -
 systemctl stop unattended-upgrades apt-daily.timer apt-daily-upgrade.timer 2>/dev/null || true
-timeout 900 apt-get -o DPkg::Lock::Timeout=180 -qq update
+# Without this, apt only warns when it can not fetch the list, and goes on with the old one.
+timeout 900 apt-get -o DPkg::Lock::Timeout=180 -o APT::Update::Error-Mode=any -qq update
 # A new kernel is always a new package, and a plain upgrade skips those without a word (USN-9900-1).
 timeout 1500 apt-get -o DPkg::Lock::Timeout=180 -y -qq --with-new-pkgs upgrade >/var/log/lab-upgrade.log 2>&1
 echo "ubuntu updated"

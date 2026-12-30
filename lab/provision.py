@@ -2,6 +2,7 @@
 
 Usage: provision.py NAME [--role server|endpoint|domain] [--memory MB] [--cpus N] [--disk MB]
        provision.py NAME --snapshot-existing SNAPSHOT   (same proof, for a VM that already exists)
+       provision.py NAME --update                       (Ubuntu updates on top of "clean", same proof, then a new "clean". The old one is kept)
 The clean snapshot is taken only after every safeguard is proven inside the running VM. Never touches an existing VM.
 """
 import argparse
@@ -252,12 +253,23 @@ def lab_name(name: str) -> str:
     return name
 
 
-def make_safe(name: str) -> None:
-    """After a failure, never leave a half-built VM running or connected."""
+def make_safe(name: str) -> bool:
+    """After a failure, never leave a half-built VM running or connected. True only if VirtualBox confirms both."""
     lab_name(name)
-    vbox("controlvm", name, "poweroff", check=False)
-    time.sleep(4)
-    vbox("modifyvm", name, "--cable-connected1", "off", check=False)
+    def attempt(*args: str) -> str:
+        try:
+            return vbox(*args, check=False)
+        except (Failed, OSError):
+            return ""  # one step that hangs must not prevent the next
+    attempt("controlvm", name, "setlinkstate1", "off")
+    attempt("controlvm", name, "poweroff")
+    for _ in range(15):
+        time.sleep(2)
+        attempt("modifyvm", name, "--cable-connected1", "off")
+        info = attempt("showvminfo", name, "--machinereadable")
+        if re.search(r'^VMState="(poweroff|aborted)"', info, re.M) and re.search(r'^cableconnected1="off"', info, re.M):
+            return True
+    return False
 
 
 def snapshot_existing(args: argparse.Namespace) -> dict:
@@ -275,6 +287,59 @@ def snapshot_existing(args: argparse.Namespace) -> dict:
     m.off()
     vbox("snapshot", name, "take", snapshot, timeout=300)
     return {"name": name, "snapshot": snapshot, "safeguards": "all proven"}
+
+
+def keep_current(name: str, label: str) -> None:
+    """Save the disk as it is now. A way back only: it is not proven, and no test starts from it."""
+    vbox("snapshot", name, "take", label, timeout=300)
+
+
+def update_existing(args: argparse.Namespace) -> dict:
+    """Update Ubuntu starting from the clean snapshot. Until the last step, "clean" is still the old one."""
+    name = lab_name(args.name)
+    if vbox("list", "runningvms").strip():
+        raise Failed("a VM is running; stop it first")
+    day = f"{datetime.now(UTC):%Y-%m-%d}"
+    kept, old, fresh = f"before-update-{day}", f"clean-until-{day}", f"clean-from-{day}"
+    names = re.findall(r'^SnapshotName[^=]*="(.*?)"\r?$', vbox("snapshot", name, "list", "--machinereadable"), re.M)
+    if names.count("clean") != 1 or {kept, old, fresh} & set(names):
+        raise Failed(f"needs exactly one snapshot 'clean' and none from today, found: {', '.join(names) or 'none'}")
+    m = Machine(name, int(re.findall(r"^cpus=(\d+)", vbox("showvminfo", name, "--machinereadable"), re.M)[0]))
+    keep_current(name, kept)
+    vbox("snapshot", name, "restore", "clean", timeout=300)
+    args.started = True
+    vbox("modifyvm", name, "--cable-connected1", "on")
+    m.boot(tries=1)
+    was = set(m.ssh(PACKAGES).splitlines())
+    m.put(LAB / "guest_update.sh", "/home/lab/guest_update.sh")
+    m.ssh("sudo ufw default allow outgoing && sudo ufw reload")
+    say(m.ssh("sudo bash ~/guest_update.sh", 2700).strip().replace("\n", "; "))
+    m.ssh("sudo ufw default deny outgoing && sudo ufw reload")
+    m.off()
+    vbox("modifyvm", name, "--cable-connected1", "off")
+    m.boot(tries=1)
+    prove(m)
+    packages = m.ssh(PACKAGES)
+    if behind := update_problems(m.ssh("uname -r"), packages, m.ssh("apt-get -s --with-new-pkgs upgrade")):
+        raise Failed("no snapshot taken: " + "; ".join(behind))
+    if m.role != "endpoint":
+        say(f"settled at {settle()} cores")
+    prove(m)
+    m.off()
+    # The new one gets its name last, so that a failure never leaves the machine without a "clean".
+    vbox("snapshot", name, "take", fresh, timeout=300)
+    vbox("snapshot", name, "edit", "clean", "--name", old)
+    try:
+        vbox("snapshot", name, "edit", fresh, "--name", "clean")
+    except Failed:
+        vbox("snapshot", name, "edit", old, "--name", "clean")
+        raise
+    lists = ROOT / "logs/surface"
+    lists.mkdir(parents=True, exist_ok=True)
+    (lists / f"{datetime.now(UTC):%Y%m%dT%H%M%S}-{m.role}-packages.txt").write_text(packages, encoding="utf-8")
+    changed = sorted("=".join(x.split("\t")[:2]) for x in set(packages.splitlines()) - was)
+    return {"name": name, "snapshot": "clean", "old": old, "disk_before": kept, "changed": changed, "safeguards": "all proven",
+            "minutes": round((time.monotonic() - START) / 60, 1)}
 
 
 def build(args: argparse.Namespace) -> dict:
@@ -381,18 +446,19 @@ def main() -> int:
     p.add_argument("--cpus", type=int)
     p.add_argument("--disk", type=int)
     p.add_argument("--snapshot-existing", metavar="SNAPSHOT")
+    p.add_argument("--update", action="store_true")
     args = p.parse_args()
     args.started = False  # becomes true only once this run has created or started the machine
     for k in ("memory", "cpus", "disk"):
         setattr(args, k, getattr(args, k) or ROLES[args.role][k])
     try:
-        print(json.dumps(snapshot_existing(args) if args.snapshot_existing else build(args), indent=1))
+        print(json.dumps(update_existing(args) if args.update else snapshot_existing(args) if args.snapshot_existing else build(args), indent=1))
         return 0
     except BaseException as e:  # also Ctrl+C: never leave a half-built VM connected
         say(f"FAILED: {e or type(e).__name__}")
         if args.started:
-            make_safe(args.name)
-            say("the VM is off and its internet cable is unplugged")
+            say("the VM is off and its internet cable is unplugged" if make_safe(args.name) else
+                f"WARNING: not confirmed that {args.name} is off and unplugged. Look at it in VirtualBox now")
         if not isinstance(e, Exception):
             raise
         return 1

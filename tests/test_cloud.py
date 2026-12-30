@@ -76,9 +76,43 @@ def test_every_condition_of_the_spray_query_is_needed(old, new, case):
     ("Role in~ (", "Role in (", "other letter case, and two accounts in one record"),
     (", tostring(InitiatedBy.app.displayName)", ', ""', "made eligible by an application"),
     (", tostring(Target.displayName)", ', ""', "an application receives the role"),
+    ("join kind=leftanti Approved", "join kind=leftouter Approved", "an approved change, in other letter case, in the first and the last minute"),
+    ("TimeGenerated >= ValidFrom and ", "", "approved, but a minute too early and a minute too late"),
+    (" and TimeGenerated <= ValidUntil", "", "approved, but a minute too early and a minute too late"),
+    ("TimeGenerated >= ValidFrom", "TimeGenerated > ValidFrom", "an approved change, in other letter case, in the first and the last minute"),
+    ("TimeGenerated <= ValidUntil", "TimeGenerated < ValidUntil", "an approved change, in other letter case, in the first and the last minute"),
+    ("RoleKey = tolower(Role), TypeKey = tolower(AssignmentType)", 'RoleKey = "global administrator", TypeKey = tolower(AssignmentType)', "approved, but a stronger role was given"),
+    ("on ActorKey, AccountKey, RoleKey, TypeKey\n| where", "on AccountKey, RoleKey, TypeKey\n| where", "approved, but someone else gave it"),
+    ("on ActorKey, AccountKey, RoleKey, TypeKey\n| where", "on ActorKey, RoleKey, TypeKey\n| where", "an unexpected change, next to an approved one"),
+    ("on ActorKey, AccountKey, RoleKey, TypeKey\n| where", "on ActorKey, AccountKey, RoleKey\n| where", "only an eligible role was approved, a permanent one was given"),
+    ("Approved on TimeGenerated, ActorKey, AccountKey, RoleKey, TypeKey", "Approved on TimeGenerated", "one record with an approved and an unexpected account"),
+    ("Approved on TimeGenerated, ActorKey", "Approved on ActorKey", "the same change again after the agreed time"),
+    ("AccountKey = tolower(tostring(Target.userPrincipalName))", "AccountKey = tolower(Account)", "an application with the name of an approved person"),
+    ("AccountKey = tolower(Account), RoleKey", "AccountKey = Account, RoleKey", "an approved change, in other letter case, in the first and the last minute"),
 ])
 def test_every_condition_of_the_role_query_is_needed(old, new, case):
     assert case in failed(ROLE, old, new)
+
+
+@engine
+@pytest.mark.parametrize("case,kind,entry,guard", [
+    ("an application receives the role", "permanent", {"Actor": "admin-test@example.com", "Role": "Application Administrator"}, " and isnotempty(AccountKey)"),
+    ("made eligible by an application", "eligible", {"Account": "carol-test@example.com", "Role": "Privileged Role Administrator"}, "isnotempty(ActorKey) and "),
+])
+def test_a_line_with_an_empty_field_approves_nothing(case, kind, entry, guard):
+    """An application has no sign-in name, so an empty field in the list would fit every application."""
+    rows = {"AuditLogs": next(c for c in ROLE["cases"]["suspicious"] if c["name"] == case)["rows"],
+            "ApprovedRoleChanges": [{"ValidFrom": "2026-12-01T00:00:00", "ValidUntil": "2026-12-02T00:00:00", "AssignmentType": kind, **entry}]}
+    assert len(kql.ask(ROLE["query"], rows)) == 1 and ROLE["query"].count(guard) == 1
+    assert kql.ask(ROLE["query"].replace(guard, ""), rows) == []
+
+
+@engine
+@pytest.mark.parametrize("field", ["ValidFrom", "ValidUntil", "AssignmentType", "Role"])
+def test_a_line_without_a_time_a_role_or_a_type_approves_nothing(field):
+    case = ROLE["cases"]["benign"][-1]
+    assert case["approved"] and kql.answer(ROLE, [case]) == []
+    assert len(kql.answer(ROLE, [case | {"approved": [{k: v for k, v in a.items() if k != field} for a in case["approved"]]}])) == 2
 
 
 def attempt(minutes_ago: float, user: int, code: str) -> dict:
