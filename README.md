@@ -1,6 +1,6 @@
 # Hybrid SOC with detection as code
 
-A small security operations lab in which every detection rule is version-controlled, tested against harmless look-alikes, and judged by [Wazuh](https://wazuh.com/)'s real engine before it counts.
+A  security operations lab in which every detection rule is version-controlled, tested against harmless look-alikes, and judged by [Wazuh](https://wazuh.com/)'s real engine before it counts.
 
 All 10 planned detections are written and tested: eight in the real Wazuh, two cloud queries in a local KQL engine. This is a portfolio lab, not a production system. **Planned but not done:** no connected attack chain was simulated, and that requirement was taken out of scope. See [status and limitations](docs/STATUS.md), or the [five-minute demo](docs/demo.md).
 
