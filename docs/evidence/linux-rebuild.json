@@ -1,0 +1,156 @@
+{
+ "recorded": "2026-12-25",
+ "builds": [
+  {
+   "built": "2026-12-25T01:38:28+00:00",
+   "name": "hybrid-soc-wazuh-r3",
+   "role": "server",
+   "minutes": 31.9,
+   "first_start_attempts": 1,
+   "snapshot": "clean",
+   "versions": {
+    "wazuh-api": "",
+    "wazuh-dashboard": "5.0.0-1",
+    "wazuh-indexer": "5.0.0-1",
+    "wazuh-manager": "5.0.0-1",
+    "ubuntu": "24.04.5",
+    "kernel": "6.8.0-163-generic"
+   },
+   "safeguards": "all proven"
+  },
+  {
+   "built": "2026-12-25T01:06:14+00:00",
+   "name": "hybrid-soc-endpoint-r2",
+   "role": "endpoint",
+   "minutes": 5.0,
+   "first_start_attempts": 1,
+   "snapshot": "clean",
+   "versions": {
+    "ubuntu": "24.04.5",
+    "kernel": "6.8.0-163-generic"
+   },
+   "safeguards": "all proven"
+  }
+ ],
+ "ubuntu notices missing on either machine": 0,
+ "server checks": {
+  "commit": "643e67f",
+  "checks": [
+   {
+    "check": "start",
+    "passed": true,
+    "evidence": "healthy in 83 s from the clean snapshot"
+   },
+   {
+    "check": "isolation",
+    "passed": true,
+    "evidence": "CPU safeguard active, no way out, only the agreed connections allowed"
+   },
+   {
+    "check": "health",
+    "passed": true,
+    "evidence": "10 checks"
+   },
+   {
+    "check": "detections",
+    "passed": true,
+    "evidence": "3 detections, 23 events, each judged against every rule"
+   },
+   {
+    "check": "broken rule",
+    "passed": true,
+    "evidence": "a broken copy of every rule is caught"
+   },
+   {
+    "check": "repeated events",
+    "passed": true,
+    "evidence": "quiet at 9 failures, fires at 10"
+   },
+   {
+    "check": "real agent",
+    "passed": true,
+    "evidence": "23 events arrived once, 13 findings, all correct"
+   },
+   {
+    "check": "latency",
+    "passed": true,
+    "evidence": "rule live after 36 s, finding after 66 s"
+   },
+   {
+    "check": "freeze under load",
+    "passed": true,
+    "evidence": "slowest of 5 runs 3.6 s, no lockups"
+   },
+   {
+    "check": "guest memory",
+    "passed": true,
+    "evidence": "3885 MB available"
+   },
+   {
+    "check": "service recovery",
+    "passed": true,
+    "evidence": "analysisd 36 s, remoted+authd 38 s, db+modulesd 36 s, wazuh-indexer 7 s, wazuh-dashboard 7 s; gives up loudly"
+   },
+   {
+    "check": "laptop impact",
+    "passed": true,
+    "evidence": "0.54 cores when idle, 10.5 GB of laptop RAM free"
+   },
+   {
+    "check": "clean stop",
+    "passed": true,
+    "evidence": "VM shut down cleanly"
+   }
+  ]
+ },
+ "endpoint test": {
+  "commit": "643e67f",
+  "detections": {
+   "events": 23,
+   "rules_live_after_s": 77,
+   "first_finding_s": 66,
+   "findings": 13,
+   "not_once": [],
+   "wrong": [],
+   "stray_findings": 0,
+   "logtest_correct": true,
+   "real_journal_route_works": true,
+   "passed": true,
+   "wazuh_fault_recovered": false
+  },
+  "delivery": {
+   "sent": 500,
+   "arrived": 500,
+   "duplicated": 0,
+   "delivery_seconds": 35,
+   "timed_runs": 20,
+   "missing_findings": 0,
+   "median_s": 44.6,
+   "p95_s": 78.9,
+   "slowest_s": 88.4,
+   "passed": true,
+   "wazuh_fault_recovered": false
+  }
+ },
+ "rules test": {
+  "commit": "6fc0d81",
+  "checks": {
+   "first set has every detection": true,
+   "live findings carry the ATT&CK IDs": true,
+   "changed set replaced it": true,
+   "broken set refused before it went live": true,
+   "live set unchanged after the refusal": true,
+   "restore brought back the first set": true
+  },
+  "seconds without a detector": [
+   139,
+   34,
+   138
+  ],
+  "finding names ATT&CK IDs": {
+   "DET-001": true,
+   "DET-002": true,
+   "DET-003": true
+  }
+ }
+}

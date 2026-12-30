@@ -1,0 +1,68 @@
+{
+ "id": "DET-008",
+ "title": "Kerberos ticket with weak encryption for a service account",
+ "source": "windows",
+ "level": "medium",
+ "tactic": [
+  "TA0006",
+  "Credential Access"
+ ],
+ "technique": [
+  "T1558.003",
+  "Kerberoasting"
+ ],
+ "detection": {
+  "condition": "ticket and granted and weak and not computer",
+  "ticket": {
+   "event.provider": "Microsoft-Windows-Security-Auditing",
+   "event.code": "4769"
+  },
+  "granted": {
+   "message|contains": [
+    "Name='Status'>0x0<",
+    "Name=\"Status\">0x0<"
+   ]
+  },
+  "weak": {
+   "message|contains": [
+    "Name='TicketEncryptionType'>0x17<",
+    "Name=\"TicketEncryptionType\">0x17<",
+    "Name='TicketEncryptionType'>0x18<",
+    "Name=\"TicketEncryptionType\">0x18<"
+   ]
+  },
+  "computer": {
+   "service.name|endswith": [
+    "$",
+    "krbtgt"
+   ]
+  }
+ },
+ "broken": {
+  "condition": "ticket and granted and weak and not computer",
+  "ticket": {
+   "event.provider": "Microsoft-Windows-Security-Auditing",
+   "event.code": "4769"
+  },
+  "granted": {
+   "message|contains": [
+    "Name='Status'>0x0<",
+    "Name=\"Status\">0x0<"
+   ]
+  },
+  "weak": {
+   "message|contains": [
+    "Name='TicketEncryption'>0x17<",
+    "Name=\"TicketEncryption\">0x17<",
+    "Name='TicketEncryption'>0x18<",
+    "Name=\"TicketEncryption\">0x18<"
+   ]
+  },
+  "computer": {
+   "service.name|endswith": [
+    "$",
+    "krbtgt"
+   ]
+  }
+ }
+}

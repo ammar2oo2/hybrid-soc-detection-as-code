@@ -1,0 +1,35 @@
+{
+ "mode": "correlation",
+ "query": "COR-001",
+ "wazuh": "5.0.0",
+ "commit": "fce7722",
+ "started": "2026-12-26T17:08:54+00:00",
+ "finished": "2026-12-26T17:26:43+00:00",
+ "passed": true,
+ "checks": {
+  "every finding names its machine": true,
+  "Wazuh accepts the query and names the server": true,
+  "a condition that can not be met stays silent": true,
+  "the saved query raises an alarm by itself": true,
+  "after four more runs it is still one alarm": true,
+  "it closes when nothing new happens": true,
+  "two rules raise no alarm": true,
+  "the third rule raises a second alarm": true
+ },
+ "seconds": {
+  "first alarm after saving the query": 60,
+  "second alarm after the third rule's event": 30
+ },
+ "time_of_an_alert": "the same as the time Wazuh gave the event, not the time of its discovery",
+ "first_run": {
+  "commit": "221f96d",
+  "passed": false,
+  "failed": [
+   "it closes when nothing new happens",
+   "two rules raise no alarm",
+   "the third rule raises a second alarm"
+  ],
+  "cause": "Wazuh 5.0.0 keeps no history of alarms by default, so a closed alarm was deleted. The history is now switched on first. The query also counts rule titles since then."
+ },
+ "scope": "One server on its own, one run after the fix. The events were the invented log lines of detections/, sent by the server's own agent. The query is not part of the normal rule deployment yet, and nobody is notified of an alarm. Threshold and window are not measured against normal work."
+}

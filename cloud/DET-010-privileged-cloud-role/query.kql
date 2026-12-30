@@ -1,0 +1,15 @@
+// DET-010: a powerful Entra ID role is given to an account.
+AuditLogs
+| where Category =~ "RoleManagement" and Result =~ "success"
+| where AADOperationType in~ ("Assign", "AssignEligibleRole")
+| where ActivityDisplayName has_any ("Add member to role", "Add eligible member to role")
+| mv-expand Target = TargetResources
+| mv-expand Property = Target.modifiedProperties
+| where tostring(Property.displayName) =~ "Role.DisplayName"
+| extend Role = trim('"', tostring(Property.newValue))
+| where Role in~ ("Global Administrator", "Privileged Role Administrator", "Privileged Authentication Administrator", "Application Administrator",
+    "Cloud Application Administrator", "Security Administrator", "Exchange Administrator")
+| extend Actor = coalesce(tostring(InitiatedBy.user.userPrincipalName), tostring(InitiatedBy.app.displayName))
+| extend Account = coalesce(tostring(Target.userPrincipalName), tostring(Target.displayName))
+| extend ThroughPim = Actor in~ ("MS-PIM", "MS-PIM-Fairfax")     // also written when someone switches on a role they already had
+| project TimeGenerated, Actor, Account, Role, ThroughPim, ActivityDisplayName

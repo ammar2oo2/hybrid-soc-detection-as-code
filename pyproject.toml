@@ -1,0 +1,45 @@
+[project]
+name = "hybrid-soc"
+version = "0.2.0"
+description = "A small SOC lab in which every detection is tested against Wazuh's own engine"
+requires-python = ">=3.12"
+license = "MIT"
+dependencies = ["pycdlib==1.23.0", "pyyaml==6.0.5"]
+
+[dependency-groups]
+dev = [
+    "pytest==9.2.0",
+    "ruff==0.17.8",
+    "pyright==1.1.414",
+    "uv==0.14.0",
+    "pythonnet==3.2.1",
+]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 180
+target-version = "py312"
+
+[tool.ruff.lint]
+# F and E: errors. B: likely bugs. S: security. PLE: definite mistakes.
+select = ["E", "F", "B", "S", "PLE", "UP"]
+# Commands are fixed argument lists run without a shell, so these two only add noise.
+ignore = ["S603", "S607"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101", "S108", "E501"]
+"tools/export_public.py" = ["E501"]  # table rows written out in full
+".claude/hooks/guard.py" = ["E501"]  # one rule per line reads better than wrapped patterns
+"lab/wazuh.py" = ["S310"]  # only ever opens the lab's own https address
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]  # lab/*_test.py are live programs that start machines, never unit tests
+
+[tool.pyright]
+include = ["demo.py", "lab", "tools", ".claude/hooks"]
+extraPaths = ["lab", "tools"]
+typeCheckingMode = "basic"
+pythonPlatform = "Windows"  # the lab tools run there; checked the same way everywhere

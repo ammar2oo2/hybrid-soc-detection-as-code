@@ -1,0 +1,266 @@
+{
+ "mode": "stability",
+ "meaning": "The third 8-hour run. It ran to the end and FAILED the same criterion as the second, so it does not count for REQ-09",
+ "hours": 8.0,
+ "started": "2026-12-27T17:09:18+00:00",
+ "counts_for_req_09": false,
+ "problems": [
+  "server: memory rose steadily: [4195, 4204, 4210, 4228, 4230, 4233, 4235, 4238, 4239, 4242, 4244, 4248, 4250, 4251] MB",
+  "domain controller: memory rose steadily: [1418, 1422, 1425, 1425, 1429, 1425, 1431, 1430, 1434, 1432, 1437, 1436, 1440, 1437] MB"
+ ],
+ "windows_actions_before": {
+  "events": 90,
+  "kinds": {
+   "4624": 21,
+   "4672": 21,
+   "4688": 19,
+   "4737": 4,
+   "4662": 4,
+   "4634": 4,
+   "7045": 3,
+   "4729": 2,
+   "4755": 2,
+   "4728": 2,
+   "4726": 1,
+   "4757": 1,
+   "4769": 1,
+   "4770": 1,
+   "4756": 1,
+   "4720": 1,
+   "1102": 1,
+   "104": 1
+  },
+  "arrived_once": 90,
+  "alerts_wanted": 8,
+  "alerts": 8,
+  "alerts_by_rule": {
+   "DET-004": 2,
+   "DET-005": 2,
+   "DET-006": 2,
+   "DET-007": 2
+  },
+  "all_events_seen": 124
+ },
+ "longest_windows_silence_s": 3.4,
+ "numbers": {
+  "samples": 484,
+  "windows_samples": 481,
+  "marks": 96,
+  "findings": 96,
+  "slow_answers_to_the_watch": 0,
+  "steady_events": 14400,
+  "steady_stored": 14400,
+  "clock server": {
+   "largest_difference_s": -2.5,
+   "last_difference_s": -2.5
+  },
+  "clock domain controller": {
+   "largest_difference_s": -1.9,
+   "last_difference_s": -1.0
+  },
+  "slowest_answer_of_windows_s": 13.6,
+  "mb_gained server": {
+   "looks_without_an_answer": 0,
+   "system": {
+    "MemFree": -306.9,
+    "Inactive(file)": 130.6,
+    "SReclaimable": 109.7,
+    "AnonPages": 32.7,
+    "Mapped": 21.7,
+    "Active(file)": 20.4,
+    "SUnreclaim": 6.2,
+    "PageTables": 0.3
+   },
+   "private": {
+    "java": 25.3,
+    "wazuh_manager_apid.py": 3.1,
+    "wazuh_manager_clusterd.py": 2.8,
+    "wazuh-manager-analysisd": 2.0,
+    "wazuh-manager-remoted": -1.1,
+    "wazuh-manager-modulesd": -0.9,
+    "node": 0.5,
+    "rsyslogd": 0.2
+   }
+  },
+  "mb_gained domain controller": {
+   "looks_without_an_answer": 0,
+   "private": {
+    "svchost.4424": 3.5,
+    "wazuh-agent": 1.7,
+    "WmiPrvSE": 1.0,
+    "svchost.2084": 0.8,
+    "services": 0.7,
+    "MsMpEng": 0.5,
+    "svchost.880": 0.3,
+    "svchost.840": 0.2
+   },
+   "system": {
+    "AvailableBytes": -19.3,
+    "CommittedBytes": 9.4,
+    "SystemCacheResidentBytes": 2.8,
+    "PoolPagedResidentBytes": 1.2,
+    "PoolNonpagedBytes": 0.8,
+    "ModifiedPageListBytes": 0.1,
+    "SystemDriverResidentBytes": 0.0
+   },
+   "resident": {
+    "svchost.4424": 20.6,
+    "services": 3.8,
+    "wazuh-agent": 2.3,
+    "svchost.396": -1.5,
+    "WmiPrvSE": 1.4,
+    "MsMpEng": 1.2,
+    "svchost.2084": 0.9,
+    "lsass": 0.7
+   }
+  },
+  "services_in": {
+   "svchost.396": [
+    "DsmSvc",
+    "IKEEXT",
+    "iphlpsvc",
+    "Schedule",
+    "ShellHWDetection",
+    "Themes",
+    "TokenBroker",
+    "UserManager",
+    "UsoSvc",
+    "Winmgmt",
+    "WpnService",
+    "wuauserv"
+   ],
+   "svchost.840": [
+    "BrokerInfrastructure",
+    "DcomLaunch",
+    "LSM",
+    "PlugPlay",
+    "Power",
+    "SystemEventsBroker"
+   ],
+   "svchost.880": [
+    "RpcEptMapper",
+    "RpcSs"
+   ],
+   "svchost.4424": [
+    "InstallService"
+   ],
+   "svchost.2084": [
+    "CoreMessagingRegistrar",
+    "DPS"
+   ]
+  },
+  "memory server": {
+   "growth_percent": 1.33,
+   "half_hourly_medians_mb": [
+    4195,
+    4204,
+    4210,
+    4228,
+    4230,
+    4233,
+    4235,
+    4238,
+    4239,
+    4242,
+    4244,
+    4248,
+    4250,
+    4251
+   ]
+  },
+  "memory domain controller": {
+   "growth_percent": 1.38,
+   "half_hourly_medians_mb": [
+    1418,
+    1422,
+    1425,
+    1425,
+    1429,
+    1425,
+    1431,
+    1430,
+    1434,
+    1432,
+    1437,
+    1436,
+    1440,
+    1437
+   ]
+  },
+  "disk": {
+   "growth_gb_a_day": 0.58,
+   "use_after_14_days_percent": 29.4
+  },
+  "delay": {
+   "first_measured_hour_s": 54.75,
+   "last_hour_s": 47.2,
+   "every_hour_s": [
+    58.2,
+    54.75,
+    51.25,
+    46.25,
+    53.8,
+    45.1,
+    41.05,
+    47.2
+   ]
+  }
+ },
+ "windows_actions_after": {
+  "events": 94,
+  "kinds": {
+   "4624": 21,
+   "4672": 21,
+   "4688": 19,
+   "4634": 6,
+   "4662": 5,
+   "4737": 4,
+   "7045": 3,
+   "4729": 2,
+   "4755": 2,
+   "4728": 2,
+   "4726": 1,
+   "4757": 1,
+   "4769": 1,
+   "4770": 1,
+   "4756": 1,
+   "4720": 1,
+   "6148": 1,
+   "1102": 1,
+   "104": 1
+  },
+  "arrived_once": 94,
+  "alerts_wanted": 8,
+  "alerts": 8,
+  "alerts_by_rule": {
+   "DET-004": 2,
+   "DET-005": 2,
+   "DET-006": 2,
+   "DET-007": 2
+  },
+  "all_events_seen": 130
+ },
+ "passed": false,
+ "commit": "b7421bc",
+ "least_free_memory_on_the_laptop_gb": 5.8,
+ "lost_looks": 0,
+ "database_did_not_answer": 0,
+ "finished": "2026-12-28T01:33:09+00:00",
+ "what_grew": {
+  "domain_controller": "The Windows service InstallService started once, about 80 minutes in, and took 21 MB of the rise. After that it stayed level. No other program there grew by more than 4 MB",
+  "server_java": "Java gained 25 MB, of which 4 MB in the last four hours: it levels off",
+  "server_kernel": "Kernel memory that can not be taken back (SUnreclaim) rose in a straight line, about 1 MB an hour. In one short check 100 logins added 0.7 MB that was still there 2.5 minutes later. The test logs in once a minute, which would explain up to about half. The rest is open"
+ },
+ "projection": {
+  "meaning": "Least-squares pace of the last four hours, carried on for 14 days, in MB. Not a criterion. 85% of the memory is 6963 MB on the server and 2611 MB on the domain controller",
+  "second run": {
+   "server": 5494,
+   "domain controller": 2941
+  },
+  "third run": {
+   "server": 6215,
+   "domain controller": 2468
+  }
+ },
+ "under_the_revised_rule": "On 2026-12-28, after this run, the owner took out the ban on any steady rise and kept the 5% limit. The two problems above are the only ones, so the run meets the revised criteria. It failed the rule that applied when it ran, and that result stands"
+}

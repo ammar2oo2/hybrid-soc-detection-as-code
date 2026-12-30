@@ -1,0 +1,33 @@
+{
+ "id": "DET-001",
+ "title": "SSH password attempt on root or an unknown account",
+ "level": "medium",
+ "tactic": [
+  "TA0006",
+  "Credential Access"
+ ],
+ "technique": [
+  "T1110.001",
+  "Password Guessing"
+ ],
+ "detection": {
+  "condition": "selection",
+  "selection": {
+   "process.name": "sshd",
+   "message|startswith": [
+    "Failed password for root from ",
+    "Failed password for invalid user "
+   ]
+  }
+ },
+ "broken": {
+  "condition": "selection",
+  "selection": {
+   "process.name": "sshd",
+   "message|startswith": [
+    "Failed passwrd for root from ",
+    "Failed passwrd for invalid user "
+   ]
+  }
+ }
+}

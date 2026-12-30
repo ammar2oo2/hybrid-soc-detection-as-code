@@ -1,0 +1,25 @@
+{
+ "id": "DET-009",
+ "title": "Password spray that found a working password",
+ "table": "SigninLogs",
+ "result": [
+  "FirstHit",
+  "IPAddress",
+  "HitAccount",
+  "RefusedAccounts",
+  "SignedIn"
+ ],
+ "schedule": {
+  "every": "1h",
+  "look_back": "3h"
+ },
+ "level": "high",
+ "tactic": [
+  "TA0001",
+  "Initial Access"
+ ],
+ "technique": [
+  "T1078.004",
+  "Cloud Accounts"
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "id": "DET-005",
+ "title": "Account added to a Windows administrator group",
+ "source": "windows",
+ "level": "high",
+ "tactic": [
+  "TA0003",
+  "Persistence"
+ ],
+ "technique": [
+  "T1098.007",
+  "Additional Local or Domain Groups"
+ ],
+ "detection": {
+  "condition": "added and (domain or builtin)",
+  "added": {
+   "event.provider": "Microsoft-Windows-Security-Auditing",
+   "event.code": [
+    "4728",
+    "4732",
+    "4756"
+   ]
+  },
+  "domain": {
+   "group.id|endswith": [
+    "-512",
+    "-518",
+    "-519"
+   ]
+  },
+  "builtin": {
+   "group.id": [
+    "S-1-5-32-544",
+    "S-1-5-32-548",
+    "S-1-5-32-549",
+    "S-1-5-32-551"
+   ]
+  }
+ },
+ "broken": {
+  "condition": "added and (domain or builtin)",
+  "added": {
+   "event.provider": "Microsoft-Windows-Security-Auditing",
+   "event.code": [
+    "4728",
+    "4732",
+    "4756"
+   ]
+  },
+  "domain": {
+   "group.id|endswith": [
+    "-0512"
+   ]
+  },
+  "builtin": {
+   "group.id": [
+    "S-1-5-32-0544"
+   ]
+  }
+ }
+}

@@ -1,0 +1,66 @@
+{
+ "id": "DET-003",
+ "title": "Security tool stopped or disabled with sudo",
+ "level": "high",
+ "tactic": [
+  "TA0112",
+  "Defense Impairment"
+ ],
+ "technique": [
+  "T1685",
+  "Disable or Modify Tools"
+ ],
+ "detection": {
+  "condition": "selection",
+  "selection": {
+   "process.name": "sudo",
+   "message|contains": [
+    "COMMAND=/usr/bin/systemctl stop wazuh-agent",
+    "COMMAND=/usr/bin/systemctl stop auditd",
+    "COMMAND=/usr/bin/systemctl stop ufw",
+    "COMMAND=/usr/bin/systemctl disable wazuh-agent",
+    "COMMAND=/usr/bin/systemctl disable auditd",
+    "COMMAND=/usr/bin/systemctl disable ufw",
+    "COMMAND=/usr/bin/systemctl mask wazuh-agent",
+    "COMMAND=/usr/bin/systemctl mask auditd",
+    "COMMAND=/usr/bin/systemctl mask ufw",
+    "COMMAND=/usr/bin/systemctl disable --now wazuh-agent",
+    "COMMAND=/usr/bin/systemctl disable --now auditd",
+    "COMMAND=/usr/bin/systemctl disable --now ufw",
+    "COMMAND=/usr/bin/systemctl mask --now wazuh-agent",
+    "COMMAND=/usr/bin/systemctl mask --now auditd",
+    "COMMAND=/usr/bin/systemctl mask --now ufw",
+    "COMMAND=/bin/systemctl stop wazuh-agent",
+    "COMMAND=/bin/systemctl stop auditd",
+    "COMMAND=/bin/systemctl stop ufw",
+    "COMMAND=/bin/systemctl disable wazuh-agent",
+    "COMMAND=/bin/systemctl disable auditd",
+    "COMMAND=/bin/systemctl disable ufw",
+    "COMMAND=/bin/systemctl mask wazuh-agent",
+    "COMMAND=/bin/systemctl mask auditd",
+    "COMMAND=/bin/systemctl mask ufw",
+    "COMMAND=/bin/systemctl disable --now wazuh-agent",
+    "COMMAND=/bin/systemctl disable --now auditd",
+    "COMMAND=/bin/systemctl disable --now ufw",
+    "COMMAND=/bin/systemctl mask --now wazuh-agent",
+    "COMMAND=/bin/systemctl mask --now auditd",
+    "COMMAND=/bin/systemctl mask --now ufw",
+    "COMMAND=/usr/sbin/ufw disable",
+    "COMMAND=/usr/sbin/ufw --force disable",
+    "COMMAND=/var/ossec/bin/wazuh-control stop",
+    "COMMAND=/usr/sbin/service wazuh-agent stop",
+    "COMMAND=/usr/sbin/service auditd stop",
+    "COMMAND=/usr/sbin/service ufw stop"
+   ]
+  }
+ },
+ "broken": {
+  "condition": "selection",
+  "selection": {
+   "process.name": "sudo",
+   "message|contains": [
+    "COMMAND=/usr/bin/systemctl halt wazuh-agent"
+   ]
+  }
+ }
+}

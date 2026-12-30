@@ -1,0 +1,45 @@
+{
+ "recorded": "2026-12-25",
+ "engine": "KustoLoco 1.5.2 with Microsoft's KQL parser 12.4.1, on this computer",
+ "packages": {
+  "kustoloco.core.1.5.2": "df182cd26e2486e4",
+  "communitytoolkit.highperformance.8.4.2": "2200df3a2c40f353",
+  "fastenshtein.1.0.12": "2f122dd9acea5d08",
+  "microsoft.azure.kusto.language.12.4.1": "154c176ac9c1c4ae",
+  "notnullstrings.1.0.1": "beab87ac1ceeaf12",
+  "system.linq.async.7.0.1": "761119505f5f4c2d",
+  "system.interactive.async.7.0.1": "5c2c36719f052d9a",
+  "t-digest.net.1.0.3": "0206b4cd16dae32d",
+  "geohash-dotnet.3.0.0": "d588093f504b3dc0",
+  "nettopologysuite.2.6.0": "1f172a0f429f6214",
+  "system.memory.4.6.0": "3a10042b350ce9e1",
+  "system.buffers.4.6.0": "736425805075e889",
+  "system.numerics.vectors.4.6.0": "7ca4b7b964361e64",
+  "system.runtime.compilerservices.unsafe.6.1.0": "372aaaa51707ba6c"
+ },
+ "tested content": "3970696e690d4e128f388e58af66b6bf51b88fdb439c0a14185c06bd8873efa1",
+ "passed": true,
+ "detections": [
+  {
+   "id": "DET-009",
+   "title": "Password spray that found a working password",
+   "cases": 13,
+   "events": 173,
+   "wrong": [],
+   "broken copy is caught": true
+  },
+  {
+   "id": "DET-010",
+   "title": "Powerful cloud role given to an account",
+   "cases": 12,
+   "events": 13,
+   "wrong": [],
+   "broken copy is caught": true
+  }
+ ],
+ "not shown": [
+  "a real Sentinel or Log Analytics workspace",
+  "genuine cloud events",
+  "speed on large tables"
+ ]
+}

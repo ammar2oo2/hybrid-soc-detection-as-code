@@ -1,0 +1,220 @@
+{
+ "recorded": "2026-12-24",
+ "wazuh": "5.0.0",
+ "commit": "7185568",
+ "sources": [
+  "20261224T152854-lab.json",
+  "20261224T154623-endpoint.json"
+ ],
+ "machines": [
+  {
+   "role": "Wazuh server",
+   "memory_gb": 8
+  },
+  {
+   "role": "Ubuntu endpoint",
+   "memory_gb": 2
+  }
+ ],
+ "checks": [
+  {
+   "check": "start",
+   "passed": true,
+   "evidence": "healthy in 82 s from the clean snapshot",
+   "seconds": 82.1
+  },
+  {
+   "check": "isolation",
+   "passed": true,
+   "evidence": "CPU safeguard active, no way out, only the agreed connections allowed",
+   "seconds": 13.2
+  },
+  {
+   "check": "health",
+   "passed": true,
+   "evidence": "10 checks",
+   "seconds": 1.5
+  },
+  {
+   "check": "detections",
+   "passed": true,
+   "evidence": "3 detections, 23 events, each judged against every rule",
+   "seconds": 16.7
+  },
+  {
+   "check": "broken rule",
+   "passed": true,
+   "evidence": "a broken copy of every rule is caught",
+   "seconds": 0.0
+  },
+  {
+   "check": "repeated events",
+   "passed": true,
+   "evidence": "quiet at 9 failures, fires at 10",
+   "seconds": 2.7
+  },
+  {
+   "check": "real agent",
+   "passed": true,
+   "evidence": "23 events arrived once, 13 findings, all correct",
+   "seconds": 333.8
+  },
+  {
+   "check": "latency",
+   "passed": true,
+   "evidence": "rule live after 141 s, finding after 66 s",
+   "seconds": 0.0
+  },
+  {
+   "check": "freeze under load",
+   "passed": true,
+   "evidence": "slowest of 5 runs 3.7 s, no lockups",
+   "seconds": 18.1
+  },
+  {
+   "check": "guest memory",
+   "passed": true,
+   "evidence": "3890 MB available",
+   "seconds": 2.3
+  },
+  {
+   "check": "service recovery",
+   "passed": true,
+   "evidence": "analysisd 7 s, remoted+authd 37 s, db+modulesd 36 s, wazuh-indexer 7 s, wazuh-dashboard 8 s; gives up loudly",
+   "seconds": 185.3
+  },
+  {
+   "check": "laptop impact",
+   "passed": true,
+   "evidence": "0.58 cores when idle, 14.3 GB of laptop RAM free",
+   "seconds": 120.7
+  },
+  {
+   "check": "clean stop",
+   "passed": true,
+   "evidence": "VM shut down cleanly",
+   "seconds": 7.6
+  }
+ ],
+ "headline": [
+  [
+   "13 of 13",
+   "live checks passed"
+  ],
+  [
+   "500 of 500",
+   "events arrived, none twice"
+  ],
+  [
+   "88 s",
+   "for 95% of findings, limit 120 s"
+  ],
+  [
+   "23 of 23",
+   "test events judged correctly"
+  ]
+ ],
+ "measured": [
+  {
+   "name": "95% of findings within",
+   "value": 87.7,
+   "limit": 120,
+   "unit": "s"
+  },
+  {
+   "name": "New rules live after",
+   "value": 141,
+   "limit": 240,
+   "unit": "s"
+  },
+  {
+   "name": "Start to healthy",
+   "value": 82,
+   "limit": 160,
+   "unit": "s"
+  },
+  {
+   "name": "Slowest crash recovery",
+   "value": 37,
+   "limit": 600,
+   "unit": "s"
+  },
+  {
+   "name": "Idle processor use",
+   "value": 0.58,
+   "limit": 2.0,
+   "unit": "cores"
+  }
+ ],
+ "delivery": {
+  "sent": 500,
+  "arrived": 500,
+  "duplicated": 0,
+  "delivery_seconds": 35,
+  "timed_runs": 20,
+  "missing_findings": 0,
+  "median_s": 61.8,
+  "p95_s": 87.7,
+  "slowest_s": 89.6,
+  "passed": true,
+  "wazuh_fault_recovered": false
+ },
+ "all_endpoint_runs": [
+  {
+   "started": "2026-12-24T12:19:00+00:00",
+   "passed": true,
+   "arrived": 500,
+   "sent": 500,
+   "duplicated": 0,
+   "p95_s": 86.1
+  },
+  {
+   "started": "2026-12-24T14:25:25+00:00",
+   "passed": true,
+   "arrived": 500,
+   "sent": 500,
+   "duplicated": 0,
+   "p95_s": 79.1
+  },
+  {
+   "started": "2026-12-24T15:28:54+00:00",
+   "passed": true,
+   "arrived": 500,
+   "sent": 500,
+   "duplicated": 0,
+   "p95_s": 87.7
+  }
+ ],
+ "guest_memory_available_mb": {
+  "server": 3927,
+  "endpoint": 1575
+ },
+ "laptop_ram_free_gb": 14.3,
+ "progress": [
+  [
+   "1. Feasibility",
+   "Done",
+   "Wazuh 5.0 passed, with two workarounds"
+  ],
+  [
+   "2. Core",
+   "Done",
+   "Server, Ubuntu endpoint and three detections"
+  ],
+  [
+   "3. Domain",
+   "Next",
+   "Windows machines, five detections, eight failure tests, rule restore, 8-hour test"
+  ],
+  [
+   "4. Cloud",
+   "Planned",
+   "Two KQL detections and the attack chain"
+  ],
+  [
+   "5. Release",
+   "Planned",
+   "24-hour test and offline demo"
+  ]
+ ]
+}

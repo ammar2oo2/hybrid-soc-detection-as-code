@@ -1,0 +1,13 @@
+{
+ "suspicious": [
+  "Dec 24 12:00:01 lab usermod[1101]: add 'bob-test' to group 'sudo'",
+  "Dec  4 12:00:02 lab gpasswd[1102]: user bob-test added by root to group sudo",
+  "Dec 24 12:00:03 lab useradd[1103]: add 'carol-test' to group 'root'",
+  "Dec 24 12:00:07 lab gpasswd[1107]: members of group sudo set by root to alice-test,bob-test"
+ ],
+ "benign": [
+  "Dec 24 12:00:04 lab usermod[1104]: add 'bob-test' to group 'printers'",
+  "Dec 24 12:00:05 lab gpasswd[1105]: user bob-test removed by root from group sudo",
+  "Dec 24 12:00:06 lab notes[1106]: add 'bob-test' to group 'sudo'"
+ ]
+}

@@ -1,0 +1,59 @@
+{
+ "id": "DET-002",
+ "title": "Account added to an administrator group",
+ "level": "high",
+ "tactic": [
+  "TA0003",
+  "Persistence"
+ ],
+ "technique": [
+  "T1098.007",
+  "Additional Local or Domain Groups"
+ ],
+ "detection": {
+  "condition": "usermod or gpasswd or members",
+  "usermod": {
+   "process.name": [
+    "usermod",
+    "useradd"
+   ],
+   "message|startswith": "add '",
+   "message|endswith": [
+    "' to group 'sudo'",
+    "' to group 'root'",
+    "' to group 'adm'"
+   ]
+  },
+  "gpasswd": {
+   "process.name": "gpasswd",
+   "message|startswith": "user ",
+   "message|endswith": [
+    " to group sudo",
+    " to group root",
+    " to group adm"
+   ]
+  },
+  "members": {
+   "process.name": "gpasswd",
+   "message|startswith": [
+    "members of group sudo set by ",
+    "members of group root set by ",
+    "members of group adm set by "
+   ]
+  }
+ },
+ "broken": {
+  "condition": "usermod or gpasswd",
+  "usermod": {
+   "process.name": [
+    "usermod",
+    "useradd"
+   ],
+   "message|startswith": "added '"
+  },
+  "gpasswd": {
+   "process.name": "gpasswd",
+   "message|startswith": "account "
+  }
+ }
+}

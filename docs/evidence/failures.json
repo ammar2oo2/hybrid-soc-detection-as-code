@@ -1,0 +1,380 @@
+{
+ "mode": "failures",
+ "started": "2026-12-26T01:14:55+00:00",
+ "tests": {
+  "network": {
+   "passed": true,
+   "checks": {
+    "worked before": true,
+    "the outage was real and long enough": true,
+    "agent shown as disconnected": true,
+    "all events arrived within 5 minutes, once": true,
+    "an attack during the outage was still found": true
+   },
+   "measured": {
+    "worked_before": {
+     "findings": 1,
+     "seconds": 45
+    },
+    "outage_seconds": 610,
+    "noticed_after_s": 134,
+    "arrived_during": 0,
+    "after": {
+     "wanted": 120,
+     "arrived": 120,
+     "missing": [],
+     "duplicated": 0,
+     "seconds": 43,
+     "answered": true
+    },
+    "finding_for_an_event_from_the_outage": {
+     "findings": 1,
+     "seconds": 0
+    }
+   },
+   "minutes": 19.1
+  },
+  "killed": {
+   "passed": true,
+   "checks": {
+    "analysisd: noticed within 2 minutes": true,
+    "analysisd: healthy within 10 minutes": true,
+    "analysisd: at most 60 s of events lost": true,
+    "analysisd: detects again": true,
+    "remoted: noticed within 2 minutes": true,
+    "remoted: healthy within 10 minutes": true,
+    "remoted: at most 60 s of events lost": true,
+    "remoted: detects again": true,
+    "indexer: noticed within 2 minutes": true,
+    "indexer: healthy within 10 minutes": true,
+    "indexer: at most 60 s of events lost": true,
+    "indexer: detects again": true
+   },
+   "measured": {
+    "analysisd": {
+     "noticed_after_s": 9,
+     "healthy_after_s": 23,
+     "events": {
+      "wanted": 240,
+      "arrived": 234,
+      "missing": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ],
+      "duplicated": 0,
+      "seconds": null,
+      "answered": true
+     },
+     "written_before_the_kill": 16,
+     "longest_gap_s": 6,
+     "detects_after": {
+      "findings": 1,
+      "seconds": 42
+     }
+    },
+    "remoted": {
+     "noticed_after_s": 14,
+     "healthy_after_s": 27,
+     "events": {
+      "wanted": 240,
+      "arrived": 229,
+      "missing": [
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       16,
+       17,
+       18,
+       19,
+       20
+      ],
+      "duplicated": 0,
+      "seconds": null,
+      "answered": true
+     },
+     "written_before_the_kill": 23,
+     "longest_gap_s": 11,
+     "detects_after": {
+      "findings": 1,
+      "seconds": 52
+     }
+    },
+    "indexer": {
+     "noticed_after_s": 7,
+     "healthy_after_s": 53,
+     "events": {
+      "wanted": 240,
+      "arrived": 240,
+      "missing": [],
+      "duplicated": 0,
+      "seconds": 28,
+      "answered": true
+     },
+     "written_before_the_kill": 30,
+     "longest_gap_s": 0,
+     "detects_after": {
+      "findings": 1,
+      "seconds": 67
+     }
+    }
+   },
+   "minutes": 19.8
+  },
+  "malformed": {
+   "passed": true,
+   "checks": {
+    "every good line after an odd one arrived once": true,
+    "nothing crashed or restarted": true,
+    "the next attack was found": true
+   },
+   "measured": {
+    "odd_lines": 11,
+    "good_lines": {
+     "wanted": 11,
+     "arrived": 11,
+     "missing": [],
+     "duplicated": 0,
+     "seconds": 25,
+     "answered": true
+    },
+    "detects_after": {
+     "findings": 1,
+     "seconds": 70
+    }
+   },
+   "minutes": 2.1
+  },
+  "indexer": {
+   "passed": true,
+   "checks": {
+    "outage noticed": true,
+    "error logged": true,
+    "it tries again, but not endlessly fast": true,
+    "findings resumed without help": true,
+    "at most 60 s of events lost": true
+   },
+   "measured": {
+    "noticed_after_s": 8,
+    "error_lines": 7,
+    "connection_attempts": 81,
+    "attempts_per_minute": 26.2,
+    "example": "wazuh-manager-modulesd:inventory-sync-server: WARNING: No configured indexer host is currently reachable. Documents will queue or be retried until one comes back; checking again every 60 s.",
+    "events": {
+     "wanted": 90,
+     "arrived": 90,
+     "missing": [],
+     "duplicated": 0,
+     "seconds": 1,
+     "answered": true
+    },
+    "seconds_of_events_lost": 0,
+    "detects_after": {
+     "findings": 1,
+     "seconds": 88
+    }
+   },
+   "minutes": 5.3
+  },
+  "invalid": {
+   "passed": true,
+   "checks": {
+    "wrong rules refused": true,
+    "live rules unchanged": true,
+    "bad configurations refused or undone": true,
+    "configuration file unchanged": true,
+    "the previous version still detects": true
+   },
+   "measured": {
+    "rules_answer": "ong answers in the test space, the live rules were not touched: ['DET-002 suspicious 1', 'DET-002 suspicious 2', 'DET-002 suspicious 3', 'DET-002 suspicious 4']",
+    "configuration_answers": {
+     "broken XML": "REFUSED, the running configuration was not touched: remoted: 2026/12/26 02:01:33 wazuh-manager-remoted: CRITICAL: (1202): Configuration error at '/etc/wazuh-manager/lab-new.conf'.",
+     "impossible time": "REFUSED, the running configuration was not touched: remoted: 2026/12/26 02:01:34 wazuh-manager-remoted: CRITICAL: (1202): Configuration error at '/etc/wazuh-manager/lab-new.conf'.",
+     "impossible port": "REFUSED, the running configuration was not touched: remoted: 2026/12/26 02:01:35 wazuh-manager-remoted: CRITICAL: (1202): Configuration error at '/etc/wazuh-manager/lab-new.conf'."
+    },
+    "manager_restarted": false,
+    "detects_after": {
+     "findings": 1,
+     "seconds": 73
+    }
+   },
+   "minutes": 1.8
+  },
+  "disk": {
+   "passed": true,
+   "checks": {
+    "the disk really was that full": true,
+    "the indexer really stopped writing": true,
+    "warned within 2 minutes": true,
+    "the warning came before writes stopped": true,
+    "nothing lost at 90%": true,
+    "events flow again after freeing space": true,
+    "every block lifted by itself": true
+   },
+   "measured": {
+    "first_percent": 87,
+    "full_percent": 91,
+    "warned_after_s": 30,
+    "events_at_90": {
+     "wanted": 60,
+     "arrived": 60,
+     "missing": [],
+     "duplicated": 0,
+     "seconds": 21,
+     "answered": true
+    },
+    "detects_at_90": {
+     "findings": 1,
+     "seconds": 43
+    },
+    "fuller_percent": 97,
+    "indexes_blocked_at_96": 132,
+    "events_while_blocked": {
+     "wanted": 30,
+     "arrived": 30,
+     "missing": [],
+     "duplicated": 0,
+     "seconds": 0,
+     "answered": true
+    },
+    "detects_after_freeing": {
+     "findings": 1,
+     "seconds": 49
+    },
+    "working_again_after_s": 50,
+    "new_indexes_refused_at_90": true,
+    "every_block_lifted_after_s": 115,
+    "indexes_still_blocked": 0
+   },
+   "minutes": 7.0
+  },
+  "interrupted": {
+   "passed": true,
+   "checks": {
+    "killed while testing: the old rules stay live and work": true,
+    "killed while switching: the new set is not called live": true,
+    "the missing detections were noticed": true,
+    "running it again finishes the job": true,
+    "running it once more changes nothing": true
+   },
+   "measured": {
+    "killed_while_testing": {
+     "state": {
+      "set": "ba11344a7b66",
+      "detections": [
+       "DET-001",
+       "DET-002",
+       "DET-003",
+       "DET-004",
+       "DET-005",
+       "DET-006",
+       "DET-007",
+       "DET-008"
+      ],
+      "detectors": 1,
+      "recorded_detector_works": true,
+      "blocked_indexes": 0,
+      "new_indexes_refused": false
+     },
+     "detects": {
+      "findings": 1,
+      "seconds": 49
+     }
+    },
+    "killed_while_switching": {
+     "state": {
+      "set": "ba11344a7b66",
+      "detections": [
+       "DET-001",
+       "DET-002",
+       "DET-003",
+       "DET-004",
+       "DET-005",
+       "DET-006",
+       "DET-007",
+       "DET-008"
+      ],
+      "detectors": 0,
+      "recorded_detector_works": false,
+      "blocked_indexes": 0,
+      "new_indexes_refused": false
+     },
+     "noticed_after_s": 41
+    },
+    "after_running_again": {
+     "state": {
+      "set": "eb673f27cf55",
+      "detections": [
+       "DET-001",
+       "DET-002",
+       "DET-004",
+       "DET-005",
+       "DET-006",
+       "DET-007",
+       "DET-008"
+      ],
+      "detectors": 1,
+      "recorded_detector_works": true,
+      "blocked_indexes": 0,
+      "new_indexes_refused": false
+     },
+     "detects": {
+      "findings": 1,
+      "seconds": 55
+     },
+     "third_run_changed_nothing": true
+    }
+   },
+   "minutes": 4.5
+  },
+  "update": {
+   "passed": true,
+   "checks": {
+    "the update stopped with an error": true,
+    "it really broke the server": true,
+    "the damage was noticed": true,
+    "working again within 30 minutes": true,
+    "all fast checks pass": true
+   },
+   "measured": {
+    "update_said": "dpkg 1",
+    "noticed_after_s": 29,
+    "restored_and_proven_after_s": 591,
+    "detects_after": {
+     "findings": 1,
+     "seconds": 55
+    },
+    "fast_checks": "fast: PASS, 19 of 19 checks, 55 s."
+   },
+   "minutes": 10.4
+  },
+  "silent": {
+   "passed": true,
+   "checks": {
+    "the silence was noticed": true,
+    "the return was noticed": true,
+    "it detects again": true
+   },
+   "measured": {
+    "noticed_after_s": 31,
+    "solved_after_s": 61,
+    "detects_after": {
+     "findings": 1,
+     "seconds": 58
+    }
+   },
+   "minutes": 2.1
+  }
+ },
+ "passed": true,
+ "complete": true,
+ "commit": "6e79120",
+ "finished": "2026-12-26T02:27:36+00:00",
+ "scope": "Linux lab only: one server and one Ubuntu endpoint, without internet. No Windows machine took part. This is the one complete run on one commit. An earlier complete run on f3ab111 failed 4 of 9; the causes are in docs/LESSONS.md."
+}

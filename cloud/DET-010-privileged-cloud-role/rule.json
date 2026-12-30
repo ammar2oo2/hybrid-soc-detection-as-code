@@ -1,0 +1,25 @@
+{
+ "id": "DET-010",
+ "title": "Powerful cloud role given to an account",
+ "table": "AuditLogs",
+ "result": [
+  "TimeGenerated",
+  "Actor",
+  "Account",
+  "Role",
+  "ThroughPim"
+ ],
+ "schedule": {
+  "every": "1h",
+  "look_back": "1h"
+ },
+ "level": "high",
+ "tactic": [
+  "TA0004",
+  "Privilege Escalation"
+ ],
+ "technique": [
+  "T1098.003",
+  "Additional Cloud Roles"
+ ]
+}

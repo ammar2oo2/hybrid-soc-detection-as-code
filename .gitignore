@@ -1,0 +1,12 @@
+# Lab secrets, images and raw output live outside this repository.
+*.iso
+*.vdi
+*.vmdk
+*.pem
+*.key
+*_ed25519*
+.env
+__pycache__/
+.pytest_cache/
+.venv/
+.kql/

@@ -1,0 +1,37 @@
+{
+ "id": "DET-006",
+ "title": "Service installed that runs a shell or starts from an unusual place",
+ "source": "windows",
+ "level": "high",
+ "tactic": [
+  "TA0003",
+  "Persistence"
+ ],
+ "technique": [
+  "T1543.003",
+  "Windows Service"
+ ],
+ "detection": {
+  "condition": "selection",
+  "selection": {
+   "event.provider": "Service Control Manager",
+   "event.code": "7045",
+   "process.command_line|re|i": [
+    "^(.*[^A-Za-z0-9])?(%comspec%|cmd([.]exe)?)[\"]?( +[^ A-Za-z0-9][^ ]*)* +[^ A-Za-z0-9][ckCK].*$",
+    "^(.*[^A-Za-z0-9])?(powershell|pwsh|mshta)([.]exe[\"]?( .*)?|[\"]? +[^ A-Za-z0-9].*|[\"]?)$",
+    "^.*[\\\\](users|temp|perflogs)[\\\\].*$",
+    "^[\"]?[\\\\][\\\\][^?.].*$"
+   ]
+  }
+ },
+ "broken": {
+  "condition": "selection",
+  "selection": {
+   "event.provider": "Service Control Manager",
+   "event.code": "7045",
+   "process.command_line|re|i": [
+    "^.*[\\\\](user|tmp)[\\\\].*$"
+   ]
+  }
+ }
+}

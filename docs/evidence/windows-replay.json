@@ -1,0 +1,32 @@
+{
+ "mode": "replay",
+ "machine": "hybrid-soc-domain-server",
+ "started": "2026-12-25T20:48:38+00:00",
+ "commit": "f34095b",
+ "replay events": "76657ce120263c70f78eee0931eec84aadebd03e1bf86aa5d419cc03b94b600c",
+ "tested content": "6efb19a356eee791b9b83da1420f081b0a516cd474d54f9dd8e595135162f1f5",
+ "events": 198,
+ "passed": true,
+ "start": "healthy in 110 s from the clean snapshot",
+ "isolation before": "CPU safeguard active, no way out, only the agreed connections allowed",
+ "wrong": [],
+ "fields read differently": [],
+ "broken rules that still matched": [],
+ "deployments repeated (decision 0001)": 0,
+ "isolation after": "CPU safeguard active, no way out, only the agreed connections allowed",
+ "machine is off": true,
+ "switched off": "clean",
+ "finished": "2026-12-25T20:52:19+00:00",
+ "summary": {
+  "alerts expected": 12,
+  "alerts raised as expected": 12,
+  "harmless events": 186,
+  "harmless events without an alert": 186,
+  "alerts by rule": {
+   "DET-004": 3,
+   "DET-005": 2,
+   "DET-006": 4,
+   "DET-007": 3
+  }
+ }
+}

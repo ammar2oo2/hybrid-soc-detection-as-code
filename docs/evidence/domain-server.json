@@ -1,0 +1,152 @@
+{
+ "recorded": "2026-12-25",
+ "commit": "2a29e27",
+ "tested content": "6efb19a356eee791b9b83da1420f081b0a516cd474d54f9dd8e595135162f1f5",
+ "source": "20261225T181603-lab.json",
+ "build": {
+  "built": "2026-12-25T17:41:47+00:00",
+  "name": "hybrid-soc-domain-server",
+  "role": "domain",
+  "memory_mb": 8192,
+  "cpus": 4,
+  "minutes": 30.5,
+  "first_start_attempts": 1,
+  "snapshot": "clean",
+  "versions": {
+   "wazuh-api": "",
+   "wazuh-dashboard": "5.0.0-1",
+   "wazuh-indexer": "5.0.0-1",
+   "wazuh-manager": "5.0.0-1",
+   "ubuntu": "24.04.5",
+   "kernel": "6.8.0-163-generic"
+  },
+  "health_checks": 10,
+  "safeguards": "all proven"
+ },
+ "laptop network settings": "adapters, addresses, routes and firewall state identical before and after",
+ "checks": [
+  {
+   "check": "start",
+   "passed": true,
+   "problems": [],
+   "evidence": "healthy in 89 s from the clean snapshot",
+   "seconds": 90.1
+  },
+  {
+   "check": "isolation",
+   "passed": true,
+   "problems": [],
+   "evidence": "CPU safeguard active, no way out, only the agreed connections allowed",
+   "seconds": 16.3
+  },
+  {
+   "check": "health",
+   "passed": true,
+   "problems": [],
+   "evidence": "10 checks",
+   "seconds": 2.4
+  },
+  {
+   "check": "detections",
+   "passed": true,
+   "problems": [],
+   "evidence": "8 detections, 64 events, each judged against every rule",
+   "seconds": 40.6
+  },
+  {
+   "check": "broken rule",
+   "passed": true,
+   "problems": [],
+   "evidence": "a broken copy of every rule is caught",
+   "seconds": 0.0
+  },
+  {
+   "check": "repeated events",
+   "passed": true,
+   "problems": [],
+   "evidence": "quiet at 9 failures, fires at 10",
+   "seconds": 3.1
+  },
+  {
+   "check": "real agent",
+   "passed": true,
+   "problems": [],
+   "evidence": "64 events arrived once, 32 findings, all correct",
+   "seconds": 305.5
+  },
+  {
+   "check": "latency",
+   "passed": true,
+   "problems": [],
+   "evidence": "rule live after 106 s, finding after 66 s",
+   "seconds": 0.0
+  },
+  {
+   "check": "freeze under load",
+   "passed": true,
+   "problems": [],
+   "evidence": "slowest of 5 runs 4.0 s, no lockups",
+   "seconds": 18.6
+  },
+  {
+   "check": "guest memory",
+   "passed": true,
+   "problems": [],
+   "evidence": "3874 MB available",
+   "seconds": 2.3
+  },
+  {
+   "check": "service recovery",
+   "passed": true,
+   "problems": [],
+   "evidence": "analysisd 29 s, remoted+authd 36 s, db+modulesd 41 s, wazuh-indexer 7 s, wazuh-dashboard 7 s; gives up loudly",
+   "seconds": 214.5
+  },
+  {
+   "check": "laptop impact",
+   "passed": true,
+   "problems": [],
+   "evidence": "0.47 cores when idle, 10.4 GB of laptop RAM free",
+   "seconds": 120.9
+  },
+  {
+   "check": "clean stop",
+   "passed": true,
+   "problems": [],
+   "evidence": "VM shut down cleanly",
+   "seconds": 5.5
+  }
+ ],
+ "measurements": {
+  "start_to_healthy_seconds": 89,
+  "detections": [
+   "DET-001",
+   "DET-002",
+   "DET-003",
+   "DET-004",
+   "DET-005",
+   "DET-006",
+   "DET-007",
+   "DET-008"
+  ],
+  "finding_latency_seconds": 66,
+  "rules_live_seconds": 106,
+  "load_run_seconds": 4.0,
+  "guest_memory_available_mb": 3874,
+  "circuit_breaker_lines": 0,
+  "recovery_seconds": {
+   "analysisd": 29,
+   "remoted+authd": 36,
+   "db+modulesd": 41,
+   "wazuh-indexer": 7,
+   "wazuh-dashboard": 7
+  },
+  "idle_host_cores": 0.47,
+  "host_ram_free_gb": 10.4
+ },
+ "not shown": [
+  "events from a real Windows machine",
+  "the internal network used by a second machine",
+  "a domain"
+ ]
+}

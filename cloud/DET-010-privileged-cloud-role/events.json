@@ -1,0 +1,53 @@
+{
+ "suspicious": [
+  {"name": "Global Administrator given to a user",
+   "expected": [["2026-12-01 08:01", "admin-test@example.com", "bob-test@example.com", "Global Administrator", false]],
+   "rows": [
+    {"TimeGenerated": "2026-12-01T08:01:00", "Category": "RoleManagement", "Result": "success", "AADOperationType": "Assign", "ActivityDisplayName": "Add member to role", "InitiatedBy": {"user": {"userPrincipalName": "admin-test@example.com", "ipAddress": "203.0.113.50"}}, "TargetResources": [{"type": "User", "userPrincipalName": "bob-test@example.com", "modifiedProperties": [{"displayName": "Role.ObjectID", "oldValue": null, "newValue": "\"00000000-0000-0000-0000-000000000010\""}, {"displayName": "Role.DisplayName", "oldValue": null, "newValue": "\"Global Administrator\""}]}]}]},
+  {"name": "made eligible by an application",
+   "expected": [["2026-12-01 08:02", "PIM-test", "carol-test@example.com", "Privileged Role Administrator", false]],
+   "rows": [
+    {"TimeGenerated": "2026-12-01T08:02:00", "Category": "RoleManagement", "Result": "success", "AADOperationType": "AssignEligibleRole", "ActivityDisplayName": "Add eligible member to role", "InitiatedBy": {"app": {"displayName": "PIM-test"}}, "TargetResources": [{"type": "User", "userPrincipalName": "carol-test@example.com", "modifiedProperties": [{"displayName": "Role.ObjectID", "oldValue": null, "newValue": "\"00000000-0000-0000-0000-000000000010\""}, {"displayName": "Role.DisplayName", "oldValue": null, "newValue": "\"Privileged Role Administrator\""}]}]}]},
+  {"name": "an application receives the role",
+   "expected": [["2026-12-01 08:03", "admin-test@example.com", "backup-app-test", "Application Administrator", false]],
+   "rows": [
+    {"TimeGenerated": "2026-12-01T08:03:00", "Category": "RoleManagement", "Result": "success", "AADOperationType": "Assign", "ActivityDisplayName": "Add member to role", "InitiatedBy": {"user": {"userPrincipalName": "admin-test@example.com", "ipAddress": "203.0.113.50"}}, "TargetResources": [{"type": "ServicePrincipal", "displayName": "backup-app-test", "userPrincipalName": null, "modifiedProperties": [{"displayName": "Role.ObjectID", "oldValue": null, "newValue": "\"00000000-0000-0000-0000-000000000010\""}, {"displayName": "Role.DisplayName", "oldValue": null, "newValue": "\"Application Administrator\""}]}]}]},
+  {"name": "other letter case, and two accounts in one record",
+   "expected": [["2026-12-01 08:04", "admin-test@example.com", "dave-test@example.com", "security administrator", false], ["2026-12-01 08:04", "admin-test@example.com", "erin-test@example.com", "security administrator", false]],
+   "rows": [
+    {"TimeGenerated": "2026-12-01T08:04:00", "Category": "rolemanagement", "Result": "Success", "AADOperationType": "assign", "ActivityDisplayName": "add member to role", "InitiatedBy": {"user": {"userPrincipalName": "admin-test@example.com", "ipAddress": "203.0.113.50"}}, "TargetResources": [{"type": "User", "userPrincipalName": "dave-test@example.com", "modifiedProperties": [{"displayName": "Role.ObjectID", "oldValue": null, "newValue": "\"00000000-0000-0000-0000-000000000010\""}, {"displayName": "Role.DisplayName", "oldValue": null, "newValue": "\"security administrator\""}]}, {"type": "User", "userPrincipalName": "erin-test@example.com", "modifiedProperties": [{"displayName": "Role.ObjectID", "oldValue": null, "newValue": "\"00000000-0000-0000-0000-000000000010\""}, {"displayName": "Role.DisplayName", "oldValue": null, "newValue": "\"security administrator\""}]}]}]},
+  {"name": "a role given through PIM, which looks the same when a role is only switched on",
+   "expected": [["2026-12-01 08:05", "MS-PIM", "frank-test@example.com", "Global Administrator", true]],
+   "rows": [
+    {"TimeGenerated": "2026-12-01T08:05:00", "Category": "RoleManagement", "Result": "success", "AADOperationType": "Assign", "ActivityDisplayName": "Add member to role", "InitiatedBy": {"app": {"displayName": "MS-PIM"}}, "TargetResources": [{"type": "User", "userPrincipalName": "frank-test@example.com", "modifiedProperties": [{"displayName": "Role.ObjectID", "oldValue": null, "newValue": "\"00000000-0000-0000-0000-000000000010\""}, {"displayName": "Role.DisplayName", "oldValue": null, "newValue": "\"Global Administrator\""}]}]},
+    {"TimeGenerated": "2026-12-01T08:05:01", "Category": "RoleManagement", "Result": "success", "AADOperationType": "ActivateRole", "ActivityDisplayName": "Add member to role completed (PIM activation)", "InitiatedBy": {"app": {"displayName": "PIM-test"}}, "TargetResources": [{"type": "User", "userPrincipalName": "frank-test@example.com", "modifiedProperties": [{"displayName": "Role.ObjectID", "oldValue": null, "newValue": "\"00000000-0000-0000-0000-000000000010\""}, {"displayName": "Role.DisplayName", "oldValue": null, "newValue": "\"Global Administrator\""}]}]}]}],
+ "benign": [
+  {"name": "a role without power",
+   "expected": [],
+   "rows": [
+    {"TimeGenerated": "2026-12-01T08:11:00", "Category": "RoleManagement", "Result": "success", "AADOperationType": "Assign", "ActivityDisplayName": "Add member to role", "InitiatedBy": {"user": {"userPrincipalName": "admin-test@example.com", "ipAddress": "203.0.113.50"}}, "TargetResources": [{"type": "User", "userPrincipalName": "bob-test@example.com", "modifiedProperties": [{"displayName": "Role.ObjectID", "oldValue": null, "newValue": "\"00000000-0000-0000-0000-000000000010\""}, {"displayName": "Role.DisplayName", "oldValue": null, "newValue": "\"Reports Reader\""}]}]}]},
+  {"name": "the assignment failed",
+   "expected": [],
+   "rows": [
+    {"TimeGenerated": "2026-12-01T08:12:00", "Category": "RoleManagement", "Result": "failure", "AADOperationType": "Assign", "ActivityDisplayName": "Add member to role", "InitiatedBy": {"user": {"userPrincipalName": "admin-test@example.com", "ipAddress": "203.0.113.50"}}, "TargetResources": [{"type": "User", "userPrincipalName": "bob-test@example.com", "modifiedProperties": [{"displayName": "Role.ObjectID", "oldValue": null, "newValue": "\"00000000-0000-0000-0000-000000000010\""}, {"displayName": "Role.DisplayName", "oldValue": null, "newValue": "\"Global Administrator\""}]}]}]},
+  {"name": "the role is taken away",
+   "expected": [],
+   "rows": [
+    {"TimeGenerated": "2026-12-01T08:13:00", "Category": "RoleManagement", "Result": "success", "AADOperationType": "Unassign", "ActivityDisplayName": "Remove member from role", "InitiatedBy": {"user": {"userPrincipalName": "admin-test@example.com", "ipAddress": "203.0.113.50"}}, "TargetResources": [{"type": "User", "userPrincipalName": "bob-test@example.com", "modifiedProperties": [{"displayName": "Role.ObjectID", "oldValue": null, "newValue": "\"00000000-0000-0000-0000-000000000010\""}, {"displayName": "Role.DisplayName", "oldValue": null, "newValue": "\"Global Administrator\""}]}]}]},
+  {"name": "the second record of an activation, written by PIM itself",
+   "expected": [],
+   "rows": [
+    {"TimeGenerated": "2026-12-01T08:14:00", "Category": "RoleManagement", "Result": "success", "AADOperationType": "ActivateRole", "ActivityDisplayName": "Add member to role completed (PIM activation)", "InitiatedBy": {"app": {"displayName": "PIM-test"}}, "TargetResources": [{"type": "User", "userPrincipalName": "admin-test@example.com", "modifiedProperties": [{"displayName": "Role.ObjectID", "oldValue": null, "newValue": "\"00000000-0000-0000-0000-000000000010\""}, {"displayName": "Role.DisplayName", "oldValue": null, "newValue": "\"Global Administrator\""}]}]}]},
+  {"name": "the role was only the old value",
+   "expected": [],
+   "rows": [
+    {"TimeGenerated": "2026-12-01T08:15:00", "Category": "RoleManagement", "Result": "success", "AADOperationType": "Assign", "ActivityDisplayName": "Add member to role", "InitiatedBy": {"user": {"userPrincipalName": "admin-test@example.com", "ipAddress": "203.0.113.50"}}, "TargetResources": [{"type": "User", "userPrincipalName": "bob-test@example.com", "modifiedProperties": [{"displayName": "Role.ObjectID", "oldValue": null, "newValue": "\"00000000-0000-0000-0000-000000000010\""}, {"displayName": "Role.DisplayName", "oldValue": "\"Global Administrator\"", "newValue": "\"Reports Reader\""}]}]}]},
+  {"name": "another kind of record that mentions the role",
+   "expected": [],
+   "rows": [
+    {"TimeGenerated": "2026-12-01T08:16:00", "Category": "GroupManagement", "Result": "success", "AADOperationType": "Assign", "ActivityDisplayName": "Add member to role", "InitiatedBy": {"user": {"userPrincipalName": "admin-test@example.com", "ipAddress": "203.0.113.50"}}, "TargetResources": [{"type": "User", "userPrincipalName": "helpdesk-test@example.com", "modifiedProperties": [{"displayName": "Role.ObjectID", "oldValue": null, "newValue": "\"00000000-0000-0000-0000-000000000010\""}, {"displayName": "Role.DisplayName", "oldValue": null, "newValue": "\"Global Administrator\""}]}]}]},
+  {"name": "another activity with the same type",
+   "expected": [],
+   "rows": [
+    {"TimeGenerated": "2026-12-01T08:17:00", "Category": "RoleManagement", "Result": "success", "AADOperationType": "Assign", "ActivityDisplayName": "Add role definition", "InitiatedBy": {"user": {"userPrincipalName": "admin-test@example.com", "ipAddress": "203.0.113.50"}}, "TargetResources": [{"type": "User", "userPrincipalName": "bob-test@example.com", "modifiedProperties": [{"displayName": "Role.ObjectID", "oldValue": null, "newValue": "\"00000000-0000-0000-0000-000000000010\""}, {"displayName": "Role.DisplayName", "oldValue": null, "newValue": "\"Global Administrator\""}]}]}]}]
+}

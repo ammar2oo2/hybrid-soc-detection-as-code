@@ -1,0 +1,50 @@
+{
+ "mode": "stability-rehearsal",
+ "meaning": "90 minutes, to test the test program and the HPET. It does not count for REQ-09. Memory growth, disk growth and the change of the delay were not judged, because they need hours",
+ "commit": "1ef5b27",
+ "started": "2026-12-27T02:14:48+00:00",
+ "finished": "2026-12-27T04:09:08+00:00",
+ "passed": true,
+ "counts_for_req_09": false,
+ "machines": [
+  "server",
+  "domain controller"
+ ],
+ "numbers": {
+  "samples": 94,
+  "windows_samples": 91,
+  "marks": 18,
+  "findings": 18,
+  "slow_answers_to_the_watch": 0,
+  "steady_events": 2700,
+  "steady_stored": 2700,
+  "clock server": {
+   "largest_difference_s": -2.3,
+   "last_difference_s": -2.3
+  },
+  "clock domain controller": {
+   "largest_difference_s": -20.0,
+   "last_difference_s": -2.6
+  }
+ },
+ "windows_events_once": "90 of 90 before, 92 of 92 after",
+ "windows_alerts": "8 of 8, twice",
+ "longest_windows_silence_s": 5.1,
+ "least_free_memory_on_the_laptop_gb": 7.3,
+ "lost_looks": 0,
+ "database_did_not_answer": 0,
+ "clock": "The 20 s belong to one slow answer, not to the clock. Around it the difference was 2 to 3 s, and VirtualBox's timers lost nothing",
+ "seen_on_the_way": "Windows Defender's daily scan ran from 03:37:27 to 03:41:22 UTC. One answer took 58 s, and about 220 MB more memory stayed in use on the domain controller. In a long run this could exceed the 5% limit",
+ "starts_afterwards": {
+  "commit": "1ef5b27",
+  "planned": 20,
+  "starts": {
+   "dc": 20,
+   "member": 20
+  },
+  "longest_silence_s": 3.6,
+  "passed": true,
+  "started": "2026-12-27T04:09:09+00:00",
+  "finished": "2026-12-27T05:33:22+00:00"
+ }
+}

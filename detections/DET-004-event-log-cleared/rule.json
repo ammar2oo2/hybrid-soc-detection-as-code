@@ -1,0 +1,34 @@
+{
+ "id": "DET-004",
+ "title": "Windows event log cleared",
+ "source": "windows",
+ "level": "high",
+ "tactic": [
+  "TA0112",
+  "Defense Impairment"
+ ],
+ "technique": [
+  "T1685.005",
+  "Clear Windows Event Logs"
+ ],
+ "detection": {
+  "condition": "selection",
+  "selection": {
+   "event.provider": "Microsoft-Windows-Eventlog",
+   "event.code": [
+    "1102",
+    "104"
+   ]
+  }
+ },
+ "broken": {
+  "condition": "selection",
+  "selection": {
+   "event.provider": "Microsoft-Windows-Eventlogs",
+   "event.code": [
+    "1102",
+    "104"
+   ]
+  }
+ }
+}

@@ -1,0 +1,115 @@
+{
+ "mode": "domain",
+ "started": "2026-12-26T04:44:24+00:00",
+ "problems": [],
+ "dc": {
+  "computer": "SOC-DC",
+  "domain": "soc.test",
+  "domain_role": 5,
+  "build": "26100.32230",
+  "edition": "ServerStandardEval",
+  "addresses": [
+   "192.168.57.10"
+  ],
+  "profiles": [
+   "True Block Block",
+   "True Block Block",
+   "True Block Block"
+  ],
+  "script": "4f0716135ceeb28425e69affbff1414a1502d5210fd20fd3a58c8f8b25dfc0e7",
+  "foreign_rules": [
+   "File and Printer Sharing (Restrictive) (Echo Request - ICMPv4-In)",
+   "File and Printer Sharing (Restrictive) (Echo Request - ICMPv4-Out)",
+   "File and Printer Sharing (Restrictive) (Echo Request - ICMPv6-In)",
+   "File and Printer Sharing (Restrictive) (Echo Request - ICMPv6-Out)",
+   "File and Printer Sharing (Restrictive) (LLMNR-UDP-In)",
+   "File and Printer Sharing (Restrictive) (LLMNR-UDP-Out)",
+   "File and Printer Sharing (Restrictive) (SMB-In)",
+   "File and Printer Sharing (Restrictive) (SMB-Out)",
+   "File and Printer Sharing (Restrictive) (Spooler Service - RPC)",
+   "File and Printer Sharing (Restrictive) (Spooler Service - RPC-EPMAP)",
+   "File and Printer Sharing (Restrictive) (Spooler Service Worker - RPC)"
+  ],
+  "our_rules": [
+   "Inbound Allow 192.168.57.20 Any Any",
+   "Inbound Block 1.0.0.0-192.168.57.9,192.168.57.11-192.168.57.19,192.168.57.21-192.168.57.49,192.168.57.51-255.255.255.255,::2-ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff Any Any",
+   "Inbound Block 192.168.57.50 Any Any",
+   "Outbound Allow 192.168.57.20 Any Any",
+   "Outbound Allow 192.168.57.50 TCP 1517",
+   "Outbound Block 1.0.0.0-192.168.57.9,192.168.57.11-192.168.57.19,192.168.57.21-192.168.57.49,192.168.57.51-255.255.255.255,::2-ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff Any Any",
+   "Outbound Block 192.168.57.50 TCP 1-1516,1518-65535"
+  ],
+  "audits": [
+   "Success",
+   "Success",
+   "Success"
+  ],
+  "command_lines": 1,
+  "outside": [],
+  "other": [
+   "445"
+  ],
+  "server": [],
+  "licence": 2,
+  "days_left": 10,
+  "stopped": [],
+  "leftovers": [],
+  "members": [
+   "SOC-DC",
+   "SOC-MEMBER"
+  ]
+ },
+ "longest_silence_s": {
+  "dc": 1.0,
+  "member": 1.0
+ },
+ "member": {
+  "computer": "SOC-MEMBER",
+  "domain": "soc.test",
+  "domain_role": 3,
+  "build": "26100.32230",
+  "edition": "ServerStandardEval",
+  "addresses": [
+   "192.168.57.20"
+  ],
+  "profiles": [
+   "True Block Block",
+   "True Block Block",
+   "True Block Block"
+  ],
+  "script": "4f0716135ceeb28425e69affbff1414a1502d5210fd20fd3a58c8f8b25dfc0e7",
+  "foreign_rules": [],
+  "our_rules": [
+   "Inbound Allow 192.168.57.10 Any Any",
+   "Inbound Block 1.0.0.0-192.168.57.9,192.168.57.11-192.168.57.19,192.168.57.21-192.168.57.49,192.168.57.51-255.255.255.255,::2-ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff Any Any",
+   "Inbound Block 192.168.57.50 Any Any",
+   "Outbound Allow 192.168.57.10 Any Any",
+   "Outbound Allow 192.168.57.50 TCP 1517",
+   "Outbound Block 1.0.0.0-192.168.57.9,192.168.57.11-192.168.57.19,192.168.57.21-192.168.57.49,192.168.57.51-255.255.255.255,::2-ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff Any Any",
+   "Outbound Block 192.168.57.50 TCP 1-1516,1518-65535"
+  ],
+  "audits": [
+   "Success",
+   "Success",
+   "Success"
+  ],
+  "command_lines": 1,
+  "outside": [],
+  "other": [
+   "53",
+   "88",
+   "389",
+   "445"
+  ],
+  "server": [],
+  "licence": 2,
+  "days_left": 10,
+  "stopped": [],
+  "leftovers": [],
+  "trusted": true
+ },
+ "passed": true,
+ "commit": "9d506a0",
+ "finished": "2026-12-26T04:47:56+00:00",
+ "scope": "Built and joined without internet. No Wazuh agent on these machines yet, the server was off, Windows is not activated and has no updates since the January 2026 image."
+}

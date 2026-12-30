@@ -1,0 +1,21 @@
+// DET-009: one address tries many accounts, and one password works.
+let window = 1h;
+let min_accounts = 10;                                         // different accounts refused before the hit
+let attempts = SigninLogs
+    | extend Refused = ResultType in ("50216", "50035", "50043")         // wrong password, locked account, no such account
+    // Signed in, or the password was right and something else stopped it: expired password, second factor, device or access policy.
+    | extend Works = ResultType in ("0", "50055", "50072", "50074", "50076", "50079", "50158", "53000", "53001", "53003")
+    | where Refused or Works
+    | project TimeGenerated, IPAddress, Account = tolower(UserPrincipalName), Works, SignedIn = ResultType == "0";
+attempts
+| where Works and TimeGenerated <= ago(window)                 // wait until the hour after the hit is over, it is needed below
+| project HitTime = TimeGenerated, IPAddress, HitAccount = Account, SignedIn
+| join kind=inner (attempts | project TryTime = TimeGenerated, IPAddress, TryAccount = Account, TryWorks = Works) on IPAddress
+| where TryTime between ((HitTime - window) .. (HitTime + window))
+| summarize RefusedAccounts = dcountif(TryAccount, not(TryWorks) and TryTime <= HitTime),    // tried before the hit
+            WorkingAccounts = dcountif(TryAccount, TryWorks)                                 // before and after it: colleagues also sign in later
+    by HitTime, IPAddress, HitAccount, SignedIn
+| where RefusedAccounts >= min_accounts
+| where RefusedAccounts >= 3 * WorkingAccounts                 // an office behind one address has many people whose password works
+| summarize FirstHit = min(HitTime), RefusedAccounts = max(RefusedAccounts), SignedIn = countif(SignedIn) > 0 by IPAddress, HitAccount
+| project FirstHit, IPAddress, HitAccount, RefusedAccounts, SignedIn

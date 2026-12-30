@@ -1,0 +1,165 @@
+{
+ "recorded": "2026-12-25",
+ "machine": "hybrid-soc-win-test, Windows Server 2025 evaluation 26100.32230, 4 GB, no network, VirtualBox 7.2",
+ "install": [
+  {
+   "processors": 2,
+   "result": "stalled in the first phase of Windows Setup, once; cause in VirtualBox or Windows not proven"
+  },
+  {
+   "processors": 1,
+   "result": "installed in 16.5 minutes"
+  }
+ ],
+ "runs": [
+  {
+   "mode": "windows",
+   "variant": "one-cpu",
+   "started": "2026-12-25T05:02:44+00:00",
+   "limit_s": 8,
+   "planned": {
+    "starts": 20,
+    "loads": 8,
+    "idle_minutes": 120
+   },
+   "starts": [
+    26,
+    25,
+    25,
+    25,
+    25,
+    25,
+    25,
+    24,
+    25,
+    25,
+    24,
+    24,
+    25,
+    25,
+    24,
+    24,
+    25,
+    25,
+    25,
+    25
+   ],
+   "loads": [
+    6.8,
+    6.9,
+    6.6,
+    6.6,
+    6.6,
+    6.8,
+    6.6,
+    6.6
+   ],
+   "longest_gap_s": 5.8,
+   "passed": true,
+   "commit": "5097eec",
+   "finished": "2026-12-25T07:24:31+00:00"
+  },
+  {
+   "mode": "windows",
+   "variant": "two-cpus",
+   "started": "2026-12-25T07:24:42+00:00",
+   "limit_s": 8,
+   "planned": {
+    "starts": 20,
+    "loads": 8,
+    "idle_minutes": 120
+   },
+   "starts": [
+    21,
+    26,
+    26,
+    26,
+    21,
+    22,
+    26,
+    26,
+    21,
+    20,
+    21,
+    21,
+    21,
+    22,
+    21,
+    22,
+    21,
+    21,
+    26,
+    26
+   ],
+   "loads": [
+    6.4,
+    4.8,
+    6.7,
+    4.8,
+    6.6,
+    4.7,
+    6.1,
+    6.9
+   ],
+   "longest_gap_s": 1.0,
+   "passed": true,
+   "commit": "5097eec",
+   "finished": "2026-12-25T09:45:35+00:00"
+  },
+  {
+   "mode": "windows",
+   "variant": "one-free",
+   "started": "2026-12-25T09:45:43+00:00",
+   "limit_s": 8,
+   "planned": {
+    "starts": 20,
+    "loads": 8,
+    "idle_minutes": 120
+   },
+   "starts": [
+    26,
+    26,
+    26,
+    26,
+    25,
+    25,
+    26,
+    25,
+    25,
+    26,
+    26,
+    26,
+    27,
+    26,
+    27,
+    26,
+    25,
+    26,
+    26,
+    26
+   ],
+   "loads": [
+    6.5,
+    6.6,
+    6.3,
+    6.3,
+    6.3,
+    6.4,
+    6.2,
+    6.3
+   ],
+   "longest_gap_s": 2.0,
+   "passed": true,
+   "commit": "5097eec",
+   "finished": "2026-12-25T12:07:48+00:00"
+  }
+ ],
+ "not shown": [
+  "more than 2 processors (the public reports used 4)",
+  "several machines running together",
+  "domain services or Wazuh's agent",
+  "any network",
+  "more than 2 idle hours",
+  "why the installation stalled with 2 processors"
+ ]
+}

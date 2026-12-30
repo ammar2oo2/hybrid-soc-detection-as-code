@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src /*STYLE*/; script-src /*SCRIPT*/; base-uri 'none'; form-action 'none'">
+<title>Hybrid SOC, explained</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#17202b;--soft:#55606e;--line:#d5dae1;--accent:#1f5fa8;--good:#1b6b3a;--bad:#a32a2a;--warn:#855000;--tint:#e8f0f9}
+@media (prefers-color-scheme:dark){:root{--bg:#12161c;--card:#1b2129;--ink:#e8ecf1;--soft:#a5b0bd;--line:#35404d;--accent:#7fb4ee;--good:#74cf95;--bad:#f19a9a;--warn:#ecb866;--tint:#223247}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,"Segoe UI",sans-serif}
+main{max-width:960px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:1.8rem;line-height:1.2;margin:0 0 8px}h2{font-size:1.3rem;margin:48px 0 6px}h3{font-size:1rem;margin:0 0 4px}
+p{margin:6px 0 12px;max-width:68ch}.soft{color:var(--soft)}
+section>div,.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:20px 0}
+.facts b{display:block;font-size:1.5rem}
+button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px 12px;min-height:44px;cursor:pointer}
+button[aria-pressed=true]{border-color:var(--accent);background:var(--tint);font-weight:600}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.map{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.map button{text-align:left;height:100%}.map small{display:block;color:var(--soft);font-weight:400}
+.zone{border:2px dashed var(--line);border-radius:8px;padding:10px;grid-column:span 3}.zone.host{grid-column:span 1}
+.zone>span{display:block;font-size:.85rem;color:var(--soft);margin-bottom:8px}.zone .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px;font-size:.88rem;margin:8px 0}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}.wrap{overflow-x:auto}
+.ok{color:var(--good);font-weight:600}.no{color:var(--bad);font-weight:600}.wait{color:var(--warn);font-weight:600}
+.bar{display:grid;grid-template-columns:170px 1fr 110px;gap:10px;align-items:center;margin:8px 0}.track{height:14px;background:var(--bg);border:1px solid var(--line);border-radius:4px;position:relative}
+.fill{height:100%;background:var(--accent);border-radius:3px}
+@media (max-width:640px){.map{grid-template-columns:1fr}.zone,.zone.host{grid-column:auto}.bar{grid-template-columns:1fr}}
+</style>
+</head>
+<body><main>
+<h1>Hybrid SOC, explained</h1>
+<p>A small security lab where a detection counts only after Wazuh's own engine judged its test events correctly. Every number on this page comes from recorded tests. The test events are handwritten in the format of the real systems.</p>
+<p class="soft" id="source"></p>
+<div class="facts" id="facts"></div>
+
+<section><h2>What runs where</h2><p>Choose a part to see its job, what it trusts and what stops trouble. Dashed boxes are trust boundaries.</p>
+<div><div class="map" id="map"></div><div id="part" aria-live="polite"></div></div></section>
+
+<section><h2>Follow one event</h2><p>Choose a detection and an event, then step through what happens to it.</p>
+<div><div class="row" id="dets"></div><div class="row" id="events"></div><pre id="event"></pre><div id="step" aria-live="polite"></div>
+<div class="row"><button id="back">Back</button><button id="next">Next step</button></div></div></section>
+
+<section><h2>Measured against the limits</h2><p>Shorter is better. The full track is the agreed limit.</p><div id="bars"></div></section>
+
+<section><h2>Two faults, two safeguards</h2><div class="wrap"><table><thead><tr><th>Fault</th><th>Safeguard</th><th>What it costs</th></tr></thead><tbody>
+<tr><td>VirtualBox can freeze a VM when its last processor is busy</td><td>Linux keeps work off that processor. No snapshot is possible without it</td><td>One processor per VM</td></tr>
+<tr><td>Wazuh can report a deployment that never loaded</td><td>Every deployment proves its exact content is loaded, and is repeated once if not</td><td>One extra check per deployment</td></tr></tbody></table></div></section>
+
+<section><h2>Choices and what they cost</h2><div id="trade"></div></section>
+<section><h2>Progress</h2><div class="wrap"><table><tbody id="progress"></tbody></table></div></section>
+</main>
+<script>
+"use strict";
+const D = /*DATA*/null;
+const $ = id => document.getElementById(id);
+const el = (tag, text, cls) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; };
+const press = (box, b) => { for (const x of box.querySelectorAll("button")) x.setAttribute("aria-pressed", x === b); };
+$("source").textContent = `Recorded ${D.recorded} on Wazuh ${D.wazuh}. Machines: ${D.machines.map(m => `${m.role} ${m.memory_gb} GB`).join(", ")}. All ${D.detections.length} detections were last judged on ${D.judged}.`;
+for (const [v, t] of D.headline) { const c = el("div", null, "card"); c.append(el("b", v), el("span", t, "soft")); $("facts").append(c); }
+
+const parts = [
+  ["host", "This laptop", "Tests and records", "Holds the code, starts the machines and runs the checks. Trusted.", "Commands are screened, pushes are refused by Git itself, and every commit is scanned. Screening matches text, so it is not a wall against hostile software."],
+  ["lab", "Ubuntu endpoint", "Where events happen", "Runs the Wazuh agent and writes the test events. Treated as hostile once attack simulations begin.", "It may contact one address and one port: the Wazuh server. The internet cable is unplugged."],
+  ["lab", "Wazuh engine", "Judges events", "Turns raw text into fields and compares it with every rule.", "Event text is only data. One test event tries to give orders to an AI assistant and is treated as a user name."],
+  ["lab", "Detector and findings", "Raises the alarm", "Runs every minute and writes a finding for each match.", "A new rule has no detector until one is created, so deployment creates and checks it."]];
+const zones = { host: ["Owner's computer", "zone host"], lab: ["Lab network, no internet", "zone"] };
+for (const z in zones) { const box = el("div", null, zones[z][1]), inner = el("div", null, "in"); box.append(el("span", zones[z][0]), inner);
+  for (const p of parts.filter(p => p[0] === z)) { const b = el("button", p[1]); b.append(el("small", p[2])); b.onclick = () => { press($("map"), b); $("part").replaceChildren(el("h3", p[1]), el("p", p[3]), el("p", "Protection: " + p[4])); }; inner.append(b); }
+  $("map").append(box); }
+$("map").querySelector("button").click();
+
+let det, kind, text, step = 0;
+const steps = () => { const hit = kind === "suspicious"; return [
+  ["1. Written to a log", det.windows ? "In the test, a Linux agent replayed this Windows event and sent it, encrypted, to the server. Real Windows machines were tested separately, on 2026-12-26." : "The endpoint's agent sees the new line and sends it, encrypted, to the server."],
+  ["2. Decoded", (det.windows ? "The engine reads the event's XML and copies the parts that rules need into named fields." : "The engine splits the line into a program name and a message.") + " If this fails, no rule ever sees the event, so the tests check for it."],
+  ["3. Compared with every rule", hit ? `Matches ${det.id} and nothing else.` : "Matches no rule. The tests also prove that each rule was really evaluated, so silence means something."],
+  ["4. Detector runs", hit ? "The detector runs every minute and writes a finding. " + (det.windows ? "The timed test used Linux events only." : `In the timed test, 95% appeared within ${Math.round(D.delivery.p95_s)} seconds.`) : "Nothing to report."],
+  ["5. Result", hit ? `Finding: ${det.title} (${det.level}). ATT&CK ${det.technique[0]}, ${det.tactic[1]}.` : "No finding, which is the right answer for this harmless event."]]; };
+const show = () => { const s = steps()[step]; $("step").replaceChildren(el("h3", s[0]), el("p", s[1])); $("back").disabled = !step; $("next").disabled = step === 4; };
+const pickEvent = (b, k, t) => { kind = k; text = t; step = 0; press($("events"), b); $("event").textContent = t; show(); };
+const pickDet = (b, d) => { det = d; press($("dets"), b); $("events").replaceChildren();
+  for (const k of ["suspicious", "benign"]) d.events[k].forEach((t, i) => { const e = el("button", `${k === "benign" ? "Harmless" : "Suspicious"} ${i + 1}`); e.onclick = () => pickEvent(e, k, t); $("events").append(e); });
+  $("events").querySelector("button").click(); };
+for (const d of D.detections) { const b = el("button", `${d.id}: ${d.title}`); b.onclick = () => pickDet(b, d); $("dets").append(b); }
+$("dets").querySelector("button").click();
+$("back").onclick = () => { step--; show(); }; $("next").onclick = () => { step++; show(); };
+
+for (const m of D.measured) { const r = el("div", null, "bar"), t = el("div", null, "track"), f = el("div", null, "fill"); f.style.width = Math.min(100, 100 * m.value / m.limit) + "%"; t.append(f);
+  r.append(el("span", m.name), t, el("span", `${m.value} of ${m.limit} ${m.unit}`)); $("bars").append(r); }
+for (const [q, a] of [
+  ["Why not turn off Windows protections to make VirtualBox stable?", "It would weaken the whole laptop, which is used for more than this lab. Losing one virtual processor is the cheaper price."],
+  ["Why Wazuh 5.0 when it is so new?", "Its rules are close to the common Sigma format and can be tested in the real engine. The cost is one known fault, handled by a check."],
+  ["Why keep everything local?", "The lab needs this laptop, the data stays private and it costs nothing. The cost is that no independent backup exists yet."],
+  ["Why can the server not start any connection?", "If an attack test ever takes over a machine, it has nowhere to go. The cost is that updates need a deliberate step."]]) { const d = el("details"), s = el("summary", q); d.append(s, el("p", a)); $("trade").append(d); }
+for (const [n, s, t] of D.progress) { const r = el("tr"), c = el("td", s, { Done: "ok", Failed: "no" }[s] || "wait"); r.append(el("td", n), c, el("td", t)); $("progress").append(r); }
+</script>
+</body></html>

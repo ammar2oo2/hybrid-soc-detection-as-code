@@ -1,0 +1,13 @@
+{
+  "_source": "approved = framework.md or requirements.md. measured = set from Gate 2 results, with the reason. Loosening any value needs the owner's approval.",
+  "min_tests": {"value": 432, "source": "measured", "why": "real test count when the owner approved this value on 2026-12-24; raise it as tests are added"},
+  "fast_checks_seconds": {"value": 60, "source": "approved"},
+  "finding_latency_seconds": {"value": 120, "source": "approved", "why": "REQ-07"},
+  "host_ram_use_max": {"value": 0.85, "source": "approved"},
+  "service_recovery_seconds": {"value": 600, "source": "approved", "why": "framework: healthy within 10 minutes of a killed service"},
+  "start_to_healthy_seconds": {"value": 160, "source": "measured", "why": "84 to 105 s over 20 starts, plus about 50%"},
+  "rules_live_seconds": {"value": 240, "source": "measured", "why": "75 to 127 s over 7 runs, about double the worst"},
+  "guest_memory_available_mb": {"value": 1024, "source": "measured", "why": "6.7 GB was available at 12 GB; 1 GB is the floor for safe operation at any size"},
+  "load_run_seconds": {"value": 8, "source": "measured", "why": "a 3 s busy loop took at most 4.0 s; bug 1003's reporter counts more than 8 s as a freeze"},
+  "idle_host_cores_max": {"value": 2.0, "source": "measured", "why": "1.2 cores observed at idle; protects normal laptop use"}
+}

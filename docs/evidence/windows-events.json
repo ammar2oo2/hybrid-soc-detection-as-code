@@ -1,0 +1,142 @@
+{
+ "mode": "windows-events",
+ "wazuh": "5.0.0",
+ "runs": [
+  {
+   "machine": "member",
+   "started": "2026-12-26T05:47:29+00:00",
+   "finished": "2026-12-26T06:00:25+00:00",
+   "commit": "6fad60b",
+   "passed": true,
+   "problems": [],
+   "result": {
+    "events": 50,
+    "kinds": {
+     "4688": 35,
+     "7045": 3,
+     "4733": 2,
+     "4732": 2,
+     "4726": 1,
+     "4729": 1,
+     "4738": 1,
+     "4720": 1,
+     "4728": 1,
+     "7036": 1,
+     "1102": 1,
+     "104": 1
+    },
+    "arrived_once": 50,
+    "alerts_wanted": 7,
+    "alerts": 7,
+    "alerts_by_rule": {
+     "DET-004": 2,
+     "DET-005": 1,
+     "DET-006": 2,
+     "DET-007": 2
+    },
+    "all_events_seen": 217
+   },
+   "left_out_by_wazuh": [
+    5145,
+    5156,
+    5447,
+    4656,
+    4658,
+    4663,
+    4660,
+    4670,
+    4690,
+    4703,
+    4907,
+    5152,
+    5157
+   ],
+   "longest_silence_s": 6.8,
+   "server_ports_open": [
+    "1517"
+   ],
+   "outside_answers": []
+  },
+  {
+   "machine": "dc",
+   "started": "2026-12-26T06:00:26+00:00",
+   "finished": "2026-12-26T06:11:20+00:00",
+   "commit": "6fad60b",
+   "passed": true,
+   "problems": [],
+   "result": {
+    "events": 90,
+    "kinds": {
+     "4688": 25,
+     "4624": 19,
+     "4672": 19,
+     "4634": 5,
+     "4737": 4,
+     "7045": 3,
+     "4729": 2,
+     "4755": 2,
+     "4728": 2,
+     "4726": 1,
+     "4757": 1,
+     "4769": 1,
+     "4768": 1,
+     "4756": 1,
+     "4720": 1,
+     "7036": 1,
+     "1102": 1,
+     "104": 1
+    },
+    "arrived_once": 90,
+    "alerts_wanted": 8,
+    "alerts": 8,
+    "alerts_by_rule": {
+     "DET-004": 2,
+     "DET-005": 2,
+     "DET-006": 2,
+     "DET-007": 2
+    },
+    "all_events_seen": 455
+   },
+   "left_out_by_wazuh": [
+    5145,
+    5156,
+    5447,
+    4656,
+    4658,
+    4663,
+    4660,
+    4670,
+    4690,
+    4703,
+    4907,
+    5152,
+    5157
+   ],
+   "longest_silence_s": 5.8,
+   "server_ports_open": [
+    "1517"
+   ],
+   "outside_answers": []
+  }
+ ],
+ "starts": {
+  "mode": "windows-starts",
+  "started": "2026-12-26T06:11:21+00:00",
+  "planned": 20,
+  "starts": {
+   "dc": 20,
+   "member": 20
+  },
+  "longest_silence_s": 3.3,
+  "problems": [],
+  "passed": true,
+  "commit": "6fad60b",
+  "finished": "2026-12-26T07:35:22+00:00"
+ },
+ "earlier_runs": [
+  "2026-12-26, before 6fad60b: a member run passed with a narrower check, 58 of 58 events. It is not counted",
+  "Then the member run failed: a repeated enrollment needs --force-enroll",
+  "Then the domain controller froze about half a minute after its start, beside the running server. Its last virtual processor was stuck for about 13 minutes. Windows was using both processors"
+ ],
+ "scope": "One Windows machine beside the server at a time, never all three. The events come from our own harmless actions and from Windows itself. DET-008 saw only an ordinary Kerberos ticket and rightly stayed silent; a weak one was never asked for. How fast findings appear was not measured. Ports tried on the server: 22, 443, 1517, 9200, 55000. 20 good starts per machine do not prove that the freeze is gone."
+}

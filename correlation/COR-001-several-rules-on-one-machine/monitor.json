@@ -1,0 +1,31 @@
+{
+ "type": "monitor",
+ "name": "COR-001 several rules on one machine",
+ "monitor_type": "bucket_level_monitor",
+ "enabled": true,
+ "schedule": {"period": {"interval": 1, "unit": "MINUTES"}},
+ "inputs": [{"search": {
+  "indices": ["wazuh-findings-v5-*"],
+  "query": {
+   "size": 0,
+   "query": {"bool": {"filter": [
+    {"range": {"@timestamp": {"gte": "{{period_end}}||-10m", "lte": "{{period_end}}", "format": "epoch_millis"}}},
+    {"term": {"wazuh.space.name": "custom"}}
+   ]}},
+   "aggregations": {"machines": {
+    "composite": {"size": 1000, "sources": [{"machine": {"terms": {"field": "wazuh.agent.name"}}}]},
+    "aggregations": {"rules": {"cardinality": {"field": "wazuh.rule.title"}}}
+   }}
+  }
+ }}],
+ "triggers": [{"bucket_level_trigger": {
+  "name": "three different rules",
+  "severity": "1",
+  "condition": {
+   "buckets_path": {"rules": "rules"},
+   "parent_bucket_path": "machines",
+   "script": {"source": "params.rules >= 3", "lang": "painless"}
+  },
+  "actions": []
+ }}]
+}

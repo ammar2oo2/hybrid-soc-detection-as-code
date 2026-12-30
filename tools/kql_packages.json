@@ -1,0 +1,72 @@
+[
+ {
+  "file": "kql/kustoloco.core.1.5.2.nupkg",
+  "sha256": "df182cd26e2486e4c879dcce1613b44f1c84b68b518133f9f3015a9c7042f7e2",
+  "url": "https://api.nuget.org/v3-flatcontainer/kustoloco.core/1.5.2/kustoloco.core.1.5.2.nupkg"
+ },
+ {
+  "file": "kql/communitytoolkit.highperformance.8.4.2.nupkg",
+  "sha256": "2200df3a2c40f35352ae65da170c7d8c06f88c2390decfa1b02f2aba557f001d",
+  "url": "https://api.nuget.org/v3-flatcontainer/communitytoolkit.highperformance/8.4.2/communitytoolkit.highperformance.8.4.2.nupkg"
+ },
+ {
+  "file": "kql/fastenshtein.1.0.12.nupkg",
+  "sha256": "2f122dd9acea5d080fd0900a76fa4b6c9f042b28941353e0d543f634455c3214",
+  "url": "https://api.nuget.org/v3-flatcontainer/fastenshtein/1.0.12/fastenshtein.1.0.12.nupkg"
+ },
+ {
+  "file": "kql/microsoft.azure.kusto.language.12.4.1.nupkg",
+  "sha256": "154c176ac9c1c4ae9cf0bc53b74354c9d35798ff587f81fe6e0005028a0a1961",
+  "url": "https://api.nuget.org/v3-flatcontainer/microsoft.azure.kusto.language/12.4.1/microsoft.azure.kusto.language.12.4.1.nupkg"
+ },
+ {
+  "file": "kql/notnullstrings.1.0.1.nupkg",
+  "sha256": "beab87ac1ceeaf12e67bb445c2fe1c920bdc8e95330902dc72f0e469a6b770df",
+  "url": "https://api.nuget.org/v3-flatcontainer/notnullstrings/1.0.1/notnullstrings.1.0.1.nupkg"
+ },
+ {
+  "file": "kql/system.linq.async.7.0.1.nupkg",
+  "sha256": "761119505f5f4c2df97e06b63327eea22c2fbed93c149018d32097849ebc9abc",
+  "url": "https://api.nuget.org/v3-flatcontainer/system.linq.async/7.0.1/system.linq.async.7.0.1.nupkg"
+ },
+ {
+  "file": "kql/system.interactive.async.7.0.1.nupkg",
+  "sha256": "5c2c36719f052d9ae85599102f4582ea4e87e1732c22f640c55efd28b57b8c2d",
+  "url": "https://api.nuget.org/v3-flatcontainer/system.interactive.async/7.0.1/system.interactive.async.7.0.1.nupkg"
+ },
+ {
+  "file": "kql/t-digest.net.1.0.3.nupkg",
+  "sha256": "0206b4cd16dae32dceba385c86774505cd0313b58be7997ef61131adac5306a4",
+  "url": "https://api.nuget.org/v3-flatcontainer/t-digest.net/1.0.3/t-digest.net.1.0.3.nupkg"
+ },
+ {
+  "file": "kql/geohash-dotnet.3.0.0.nupkg",
+  "sha256": "d588093f504b3dc0f9c3c745b4b55cfe01c607089e0760cb80e6dcfd298ffdf0",
+  "url": "https://api.nuget.org/v3-flatcontainer/geohash-dotnet/3.0.0/geohash-dotnet.3.0.0.nupkg"
+ },
+ {
+  "file": "kql/nettopologysuite.2.6.0.nupkg",
+  "sha256": "1f172a0f429f62146dd2394641253a4fe0fa1c5dbdc9c92a8373c43c7ca045ce",
+  "url": "https://api.nuget.org/v3-flatcontainer/nettopologysuite/2.6.0/nettopologysuite.2.6.0.nupkg"
+ },
+ {
+  "file": "kql/system.memory.4.6.0.nupkg",
+  "sha256": "3a10042b350ce9e11a1fdf4370668ccf6a452c6feafcde0a556aaa881614385a",
+  "url": "https://api.nuget.org/v3-flatcontainer/system.memory/4.6.0/system.memory.4.6.0.nupkg"
+ },
+ {
+  "file": "kql/system.buffers.4.6.0.nupkg",
+  "sha256": "736425805075e8895f066b3960bb1308543f41e2a84baa61d5af6675192afc97",
+  "url": "https://api.nuget.org/v3-flatcontainer/system.buffers/4.6.0/system.buffers.4.6.0.nupkg"
+ },
+ {
+  "file": "kql/system.numerics.vectors.4.6.0.nupkg",
+  "sha256": "7ca4b7b964361e647af6f3610c7a8f2d834eb77aa98e25903976431ef444d475",
+  "url": "https://api.nuget.org/v3-flatcontainer/system.numerics.vectors/4.6.0/system.numerics.vectors.4.6.0.nupkg"
+ },
+ {
+  "file": "kql/system.runtime.compilerservices.unsafe.6.1.0.nupkg",
+  "sha256": "372aaaa51707ba6cd2c69b2044382e0f9486c1d50d1c16e8d0e39dccb4c8cc25",
+  "url": "https://api.nuget.org/v3-flatcontainer/system.runtime.compilerservices.unsafe/6.1.0/system.runtime.compilerservices.unsafe.6.1.0.nupkg"
+ }
+]

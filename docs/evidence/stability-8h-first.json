@@ -1,0 +1,33 @@
+{
+ "mode": "stability",
+ "meaning": "The first 8-hour run. It FAILED and does not count for REQ-09",
+ "commit": "1c560d3",
+ "started": "2026-12-27T00:27:42+00:00",
+ "finished": "2026-12-27T01:36:15+00:00",
+ "passed": false,
+ "counts_for_req_09": false,
+ "stopped_after_minutes_of_steady_activity": 52,
+ "said": "Windows was restarted after 52 min",
+ "really": "Windows was not restarted: all six service process numbers stayed the same. Its start time moved back by 1492 s, because its clock did",
+ "until_then": {
+  "marked_events_with_a_delay": 11,
+  "services_restarted": 0,
+  "windows_events_once": "89 of 89",
+  "windows_alerts": "8 of 8",
+  "least_free_memory_on_the_laptop_gb": 10.2
+ },
+ "cause": {
+  "measured": "VirtualBox gave up 1500 s of its timers' time in 62 minutes on the domain controller, and none on the server. Its last processor, which runs the timers, slept 98% of the time",
+  "windows_own_record": "Event Kernel-General 1 in the System log: from 01:33:15 to 01:08:23 UTC, -1492070 ms, reason 2 (taken from the hardware clock)"
+ },
+ "comparison_on_the_test_machine": {
+  "minutes_idle_each": 6,
+  "runs_each": 1,
+  "seconds_lost": {
+   "2 processors, 1 used, no HPET (as it was)": 143,
+   "2 processors, 1 used, HPET": 0,
+   "1 processor": 0,
+   "2 processors, both used": 0
+  }
+ }
+}

@@ -1,0 +1,43 @@
+{
+ "mode": "attack-simulation",
+ "technique": "T1558.003",
+ "detection": "DET-008",
+ "approved": "by the owner in chat, one ticket",
+ "date": "2026-12-26",
+ "commit": "2a4f5f9",
+ "tickets": [
+  {
+   "account": "limited to RC4",
+   "encryption": "0x17",
+   "granted": true,
+   "det008_alerts": 1
+  },
+  {
+   "account": "AES-256",
+   "encryption": "0x12",
+   "granted": true,
+   "det008_alerts": 0
+  }
+ ],
+ "alerts_by_rule": {
+  "DET-004": 2,
+  "DET-005": 2,
+  "DET-006": 2,
+  "DET-007": 2,
+  "DET-008": 1
+ },
+ "alerts_not_intended": 0,
+ "events_from_the_machine": 359,
+ "arrived_twice": 0,
+ "run_passed": false,
+ "why_not": "The program stopped before it counted: more than 5,000 documents had arrived, most of them Wazuh's inventory of open ports. The results were read from the same server afterwards, without a second ticket. Windows' own list of what it wrote was lost, so it is not shown that every event of this run arrived.",
+ "repeated_without_the_ticket": {
+  "events": 92,
+  "arrived_once": 92,
+  "alerts_wanted": 8,
+  "alerts": 8,
+  "commit": "53bae2e",
+  "passed": true
+ },
+ "scope": "The ticket was asked for on the domain controller itself, not from another machine. Nothing was cracked and Windows' settings were not weakened. Both accounts were removed."
+}

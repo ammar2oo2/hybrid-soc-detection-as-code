@@ -1,0 +1,15 @@
+{
+ "suspicious": [
+  "Dec 24 12:00:01 lab sudo[1201]: alice-test : TTY=pts/0 ; PWD=/home/alice-test ; USER=root ; COMMAND=/usr/bin/systemctl stop wazuh-agent",
+  "Dec  4 12:00:02 lab sudo[1202]:    alice-test : TTY=pts/0 ; PWD=/home/alice-test ; USER=root ; COMMAND=/usr/bin/systemctl disable --now auditd.service",
+  "Dec 24 12:00:03 lab sudo[1203]: alice-test : TTY=pts/0 ; PWD=/home/alice-test ; USER=root ; COMMAND=/usr/bin/systemctl mask ufw",
+  "Dec 24 12:00:07 lab sudo[1207]: alice-test : TTY=pts/0 ; PWD=/home/alice-test ; USER=root ; COMMAND=/usr/sbin/ufw disable",
+  "Dec 24 12:00:08 lab sudo[1208]: alice-test : TTY=pts/0 ; PWD=/home/alice-test ; USER=root ; COMMAND=/usr/sbin/service auditd stop"
+ ],
+ "benign": [
+  "Dec 24 12:00:04 lab sudo[1204]: alice-test : TTY=pts/0 ; PWD=/home/alice-test ; USER=root ; COMMAND=/usr/bin/systemctl restart wazuh-agent",
+  "Dec 24 12:00:05 lab sudo[1205]: alice-test : TTY=pts/0 ; PWD=/home/alice-test ; USER=root ; COMMAND=/usr/bin/systemctl stop cups",
+  "Dec 24 12:00:06 lab sudo[1206]: alice-test : TTY=pts/0 ; PWD=/home/alice-test ; USER=root ; COMMAND=/usr/bin/echo how to stop wazuh-agent",
+  "Dec 24 12:00:09 lab sudo[1209]: alice-test : TTY=pts/0 ; PWD=/home/alice-test ; USER=root ; COMMAND=/usr/bin/grep systemctl stop wazuh-agent notes.txt"
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "id": "DET-007",
+ "title": "PowerShell started with an encoded command",
+ "source": "windows",
+ "level": "medium",
+ "tactic": [
+  "TA0002",
+  "Execution"
+ ],
+ "technique": [
+  "T1059.001",
+  "PowerShell"
+ ],
+ "detection": {
+  "condition": "selection",
+  "selection": {
+   "event.provider": "Microsoft-Windows-Security-Auditing",
+   "event.code": "4688",
+   "process.executable|re|i": "^.*[\\\\](powershell|pwsh)[.]exe$",
+   "process.command_line|re|i": "^.* [^ A-Za-z0-9]e(c|n|nc|nco|ncod|ncode|ncoded[A-Za-z]*)? +[\"]?[^ \"]{16,}.*$"
+  }
+ },
+ "broken": {
+  "condition": "selection",
+  "selection": {
+   "event.provider": "Microsoft-Windows-Security-Auditing",
+   "event.code": "4688",
+   "process.executable|re|i": "^.*[\\\\](powershell|pwsh)[.]exe$",
+   "process.command_line|re|i": "^.* [^ A-Za-z0-9]encrypted +[^ ]{16,}.*$"
+  }
+ }
+}
